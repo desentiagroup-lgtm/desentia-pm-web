@@ -96,6 +96,12 @@ What they tell us:
 - Customer words: **"proper turnover"**, **"rental licenses"**, **"lead certificate"**, **"management agreement"**, **"what needs to be completed next"**.
 - Like the Premier clients, he wants to be told **the next step**. The two brands share that voice.
 - **Cross-sell, confirmed by a real case:** rental licenses and lead certificates sit next door to Premier's permit and violation work. A DeSentia takeover audit can find the gaps, and Premier fixes them.
+- **Why he left his previous manager [INTERVIEW]** (client anonymized: single condo-unit owner, Prince George's County. Never use his name or address in marketing.) His Nov 9 email ending that agreement named three concerns:
+  > "the dismissal of the rent case after the lead certificate was challenged as unreadable, the status of the rental license and lead compliance, and the holdover filing that was not completed as planned."
+  - **Fees:** the prior manager said work would resume after a **$750 retainer**, then offered to start the filing phase for **$400**. Owners notice pay-first-then-we'll-act behavior.
+  - Sequence: he left over **court and compliance failures**. The missing documents only showed up during the handoff.
+- **What this means for positioning:** the owner's fear isn't "vacancy". It's *"my manager's paperwork cost me my case."* Lead certificates, rental licenses and landlord-tenant filings done right the first time are the DeSentia promise. Premier backs up the licensing and compliance side.
+- **ICP confirmed to include single-unit owners** (one condo, PG County), not just portfolios. Service area includes **Prince George's County** besides the Maryland/NYC/Toronto claim on the site.
 - Onboarding friction: a missing e-sign invite nearly stalled signing. Make the takeover checklist and agreement delivery foolproof.
 
 ---
