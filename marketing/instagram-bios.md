@@ -1,6 +1,6 @@
 # Instagram profiles: Premier Permits & DeSentia Group
 
-**Handles:** Premier Permits = [@thepremierpermits](https://www.instagram.com/thepremierpermits) · DeSentia Group = [@dg_propmanagement](https://www.instagram.com/dg_propmanagement)
+**Handles:** Premier Permits = [@thepremierpermits](https://www.instagram.com/thepremierpermits) · DeSentia Group = [@desentia_propmgmt](https://www.instagram.com/desentia_propmgmt)
 
 Two separate accounts, one per brand. Mixing permits and property management in one bio makes both less clear. Each account points to the other through **one highlight**, not the bio.
 
@@ -63,7 +63,7 @@ Link to **one page with one job**: a form titled *"Send me your permit number"* 
 | **Occupancy** | Occupancy permits (U&O) for rentals, commercial spaces, change of use |
 | **Counties** | One slide per region: Baltimore area, Capital region, Southern MD, Western MD, Eastern Shore |
 | **FAQ** | "Can you make the county go faster?" (honest no) · "How much?" (quoted per job) · "What do you need from me?" |
-| **Rentals** | Points to **@dg_propmanagement** for owners who need a manager after the occupancy permit |
+| **Rentals** | Points to **@desentia_propmgmt** for owners who need a manager after the occupancy permit |
 
 ### Pinned posts (3)
 1. **Who I am**: talking to camera. "I file and follow up on permits in every county in Maryland and DC. Here's what I actually do."
@@ -77,7 +77,7 @@ Link to **one page with one job**: a form titled *"Send me your permit number"* 
 ### Name field (searchable, ≤30)
 | Option | Chars |
 |---|---|
-| **DeSentia \| Property Management** ← use this (the handle says "propmanagement" but not "DeSentia", so the name field carries the brand) | 30 |
+| **DeSentia \| Property Management** ← use this | 30 |
 | DeSentia \| MD & DC Rentals | 26 |
 
 ### Bio: 3 versions

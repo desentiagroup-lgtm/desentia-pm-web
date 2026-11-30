@@ -4,7 +4,7 @@
 > Sister brand: Premier Permits (see `product-marketing-premier-permits.md`).
 > **Rules for every marketing skill:** no pricing and no performance numbers in public copy. The 6-month placement guarantee is allowed, **only in the exact wording in §6**. Every piece explains what DeSentia handles and ends with **request a quote**.
 
-> **Instagram:** @dg_propmanagement
+> **Instagram:** @desentia_propmgmt
 
 ---
 
