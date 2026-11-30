@@ -111,7 +111,15 @@ Proof points (doors, permits pulled, average approval time, tenant retention, ye
 ## 6. Pricing
 
 - DeSentia: **not published.** [MISSING] (Management %, leasing fee, renovation-management fee, what the guarantee actually covers.)
-- Premier: **not published.** "Nothing to book right now." [SITE] [MISSING] (Flat fee per permit? Hourly? Rush tier? City fees passed through?)
+- Premier: **not published on site.** "Nothing to book right now." [SITE] Actual quotes [INTERVIEW]:
+  | Service | Price | Notes |
+  |---|---|---|
+  | Residential building permit filing | **$500 flat** | Porch-to-sunroom, Anne Arundel County. County fees ($460.95) billed separately. Fee waived as a first-time-client courtesy. |
+  | Use & Occupancy permit | **$1,000 flat**: $300 upfront, $700 at filing | Franklintown Rd, Baltimore City. Includes inspection coordination + city follow-up through issuance. Stamped drawings extra. |
+  | Follow-up on an already-filed permit | **$250 flat** | Follow-up-only option quoted to a GC (Broadmoor project). |
+  - Government fees are always passed through on top.
+  - Standard commercial occupancy price: not set yet [MISSING].
+  - Pricing notes [GUESS]: (1) Stop waiving the full fee. Offer "first permit $250 off" so the GC still sees a real price anchor. (2) $250 for chasing a stuck permit is cheap compared with a GC's crew sitting idle; test $350–$500. (3) Repeat GCs → monthly retainer (e.g. N filings + unlimited status checks).
 
 ---
 
