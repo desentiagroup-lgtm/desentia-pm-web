@@ -187,3 +187,40 @@ Feed preview: *"Can your property manager hand you the lease, the rental license
 - DeSentia's guarantee isn't used in these posts. It lives in the Leasing highlight, in exact wording.
 - Phone numbers are the approved ones only. No Virginia, NYC or Toronto.
 - The DeSentia court facts (Montgomery license rule, MDE lead registration, DC Superior Court) come from the official sources used for the county pages.
+
+---
+
+# DESENTIA: NEW-OWNER CAROUSEL → `desentia-carousel-new-owner/` (9 slides)
+**Pin it in place of "Why rent cases get thrown out"** (move that one back into the grid), so the pins cover both buyers your bio speaks to:
+1. Reel: How a takeover works (switchers) · 2. **Carousel: Renting your first property?** (new owners) · 3. Carousel: Can your manager hand you these 3 documents? (switchers)
+
+| # | Header | Body |
+|---|---|---|
+| 1 | Renting your first property? | Have these 5 things in place before the first tenant moves in. |
+| 2 | Miss one and it shows up in court. | A missing license or lead paperwork can stop you collecting rent when you need to most. |
+| 3 | 1 · A rental license | Many Maryland counties require one. Howard wants it before the lease is signed. DC calls it a Basic Business License. |
+| 4 | 2 · Lead paperwork | Built before 1978 in Maryland? Register with MDE and meet the lead standard before every new tenant. |
+| 5 | 3 · A written lease | Signed and on file, with any county add-ons. Montgomery requires its Lease Summary on every new lease. |
+| 6 | 4 · Permits on past work | Unpermitted work can block your license. Prince George's won't issue one with it. Permits: @thepremierpermits |
+| 7 | 5 · A screened tenant | Application, income and rental history, actually checked. |
+| 8 | Before the first tenant: | Checklist (the slide people save) |
+| 9 | New owner? | We set it up right from the first lease. DM "START" or call 1 (888) 266-6855. |
+
+**Caption**
+> Renting your first property? Have these 5 things in place before the first tenant moves in.
+>
+> 1. A rental license, required in many Maryland counties (DC calls it a Basic Business License)
+> 2. Lead paperwork, if the home was built before 1978
+> 3. A signed, written lease, plus any county add-ons
+> 4. Permits on any past work, since unpermitted work can block a license
+> 5. A screened tenant
+>
+> Miss one and it tends to show up at the worst time: when rent stops coming in and the case goes to court.
+>
+> Save this for your first lease. New owner? We set it up right from the start. DM "START" or call 1 (888) 266-6855.
+>
+> #FirstTimeLandlord #MarylandLandlord #DCLandlord #RentalProperty #PropertyManagement #NewInvestor #RealEstateInvesting
+
+Feed preview (91 chars): *"Renting your first property? Have these 5 things in place before the first tenant moves in."*
+
+**Facts used** (from the official sources checked for the county pages): Howard requires the license before the lease; MDE registration and the lead standard at every change in occupancy for pre-1978 Maryland rentals; Montgomery's Lease Summary rule; Prince George's won't license with unpermitted construction; DC's Basic Business License. Slide 3 says "many" counties because Frederick, Carroll, Charles and some others have no countywide license. Keep that wording.
