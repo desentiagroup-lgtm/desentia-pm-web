@@ -85,7 +85,18 @@ What they tell us:
 **Case study in progress (do NOT claim an outcome yet):** On Oct 23 the GC's revision showed "not due until" Nov 5. He had called the reviewer and got a voicemail: the reviewer was on a **three-week vacation**, and the revision was **assigned back to the same reviewer**. Our reply: "I can see what's going on." He sent permit and revision numbers. Status as of Nov 30: still working on it. When it resolves, record the reviewed date against Nov 5 and how we moved it.
 - Honest claim allowed today: *we find where your permit is stuck and who to push.* Not allowed: "we get approvals faster" (unproven).
 
-DeSentia verbatim phrases: [MISSING]
+**DeSentia: verbatim customer phrases [INTERVIEW]** (rental owner switching from another manager)
+1. Nov 9, email: "However, I am not sure what documentation you would need to perform a proper turnover. In the portal I have setup with her. There is no lease, rental licenses, or the lead certificate."
+2. Nov 13, email: "Also, I am ready to sign the management agreement as well. Just let me know what needs to be completed next."
+3. Nov 16: emailed about a missing SignNow invitation, then confirmed later that morning that he'd signed.
+
+What they tell us:
+- **A core buyer is the switcher**: an owner leaving a current manager, not a first-time owner.
+- **The pain is missing compliance paperwork.** The previous manager's portal had no lease, no rental license and no lead certificate. In Maryland, that's legal exposure the owner may not know they have.
+- Customer words: **"proper turnover"**, **"rental licenses"**, **"lead certificate"**, **"management agreement"**, **"what needs to be completed next"**.
+- Like the Premier clients, he wants to be told **the next step**. The two brands share that voice.
+- **Cross-sell, confirmed by a real case:** rental licenses and lead certificates sit next door to Premier's permit and violation work. A DeSentia takeover audit can find the gaps, and Premier fixes them.
+- Onboarding friction: a missing e-sign invite nearly stalled signing. Make the takeover checklist and agreement delivery foolproof.
 
 ---
 
