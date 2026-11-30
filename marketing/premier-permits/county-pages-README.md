@@ -44,7 +44,7 @@ Wave 1 = highest permit volume in your service area. Publish a wave, let Google 
 2. Paste the page text. Use **Heading 1** for the `#` line and **Heading 2** for the `##` lines. Make the phone and email clickable links.
 3. **Page settings → SEO basics:** set the URL slug, SEO title and meta description from the comment at the top of each file (the `<!-- -->` lines are notes for you, not page text).
 4. Add a contact form under the first CTA with these fields: name, phone, email, permit number (optional), jurisdiction, and what you need.
-5. **Don't put 25 links in the main menu.** Add one **"Areas we serve"** page that lists and links to every county page, and link that page from the footer and homepage.
+5. **Don't put 25 links in the main menu.** Publish `areas-we-serve.md` as one **"Areas we serve"** page (slug `/areas-we-serve`), and link it from the footer and homepage.
 6. Add every county to your **Google Business Profile** service areas so the profile and the pages back each other up.
 
 ## Before you publish
