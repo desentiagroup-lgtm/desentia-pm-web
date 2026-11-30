@@ -25,7 +25,7 @@ Permit filing and follow-up for jobs across Maryland and DC.
 2. **Real estate investors.** Need occupancy permits to rent or sell, or need violations cleared to close.
 3. **Homeowners.** Pulling their first permit for a renovation (e.g. porch-to-sunroom).
 
-**Service area:** the DMV, meaning Maryland jurisdictions and Washington, DC. Proven so far: **Baltimore City, Anne Arundel County.** Virginia isn't actively served, so don't advertise it.
+**Service area:** the DMV, meaning Maryland jurisdictions and Washington, DC. **The owner has filed in every Maryland county and Baltimore City** (confirmed 2026-11-30), plus DC. Copy can say "any county in Maryland" or name a specific county (e.g. Baltimore County, Prince George's, Montgomery, Howard). Virginia isn't actively served, so don't advertise it.
 
 ## 3. Customer problems: their exact words
 - GC, Anne Arundel: **"I have a set of plans ready for permit in Anne Arundel County. How soon could you submit?"**
@@ -54,7 +54,7 @@ Permit filing and follow-up for jobs across Maryland and DC.
 | | Any pricing, including "from $X" (owner decision) |
 | "I'll tell you what's holding it up and what needs to happen next." | "We get approvals faster" / guaranteed timelines |
 | "We handle filing, corrections, inspections, and follow-up through issuance." | Approval rates, average days saved, number of permits pulled |
-| Naming Baltimore City, Anne Arundel County, DC | Virginia; any county we haven't filed in |
+| "Every county in Maryland", any named MD county, Baltimore City, DC | Virginia |
 | | Speeding up city review (case in progress; see §8) |
 
 ## 7. Brand voice: the owner on the phone with a client
@@ -89,4 +89,4 @@ Prices are scoped to what's already been filed and what the client needs. These 
 - Privacy, Terms, Refund and Accessibility pages are unedited templates.
 - **Book Online says "Nothing to book right now"** and the booking form is empty, so there's no working conversion path. Add a "send your permit number" form.
 - The "Jane Smith – Homeowner" testimonial looks like template text. Confirm it's real or remove it.
-- The homepage says "Baltimore" only. Add Anne Arundel and DC.
+- The homepage says "Baltimore" only. Change it to "Every county in Maryland, plus DC."
