@@ -128,7 +128,21 @@ Proof points (doors, permits pulled, average approval time, tenant retention, ye
 
 ## 6. Pricing
 
-- DeSentia: **not published.** [MISSING] (Management %, leasing fee, renovation-management fee, what the guarantee actually covers.)
+- DeSentia: **not published on site.** Fee schedule and real charges [INTERVIEW]:
+  | Service | Price | Notes |
+  |---|---|---|
+  | Monthly management, 1–4 occupied SFRs | **10% of gross rent**, $100/mo minimum per door | |
+  | Monthly management, 5+ doors | **8% of gross rent**, $100/mo minimum per door | |
+  | Negotiated flat fee | varies | One real payout statement shows **$50/mo**, below the $100 minimum. |
+  | Leasing / tenant placement | **One month's rent**, $1,000 minimum | |
+  | Placement guarantee | Free re-placement | Fee schedule wording: "Eviction within 6 months? We'll place the next tenant free." |
+  | Failure-to-pay-rent case | **$100** notice of intent + filing | Court appearances **$75/hr**. Warrant of restitution **$85**. |
+  | Tenant holdover | Scoped; **$500** charged on the PG County matter | No standard holdover price confirmed. |
+  | Onboarding | **$150** (final invoice) | An earlier email quoted $125. |
+  - Real invoice, PG County switcher: **$672.75** = $150 onboarding + $500 court matter + $22.75 card processing. Paid Nov 13.
+  - ⚠️ **Guarantee wording risk:** the leasing page says "We provide a 6 month guarantee, if things don't work out." The actual terms only cover the **next placement fee if the placed tenant is evicted within 6 months**: no lost rent, no ordinary early move-out. All copy must use the narrow wording: *"If a tenant we place is evicted within 6 months, we place the next one free."* Fix the leasing page.
+  - ⚠️ **Quote/invoice consistency:** $125 quoted vs $150 invoiced for onboarding. This client left his last manager partly over fee behavior. Quotes must match invoices.
+  - ⚠️ **Pricing leak:** a $50/mo flat deal sits below the $100 minimum. Fine if deliberate, but don't let it set the anchor in marketing.
 - Premier: **not published on site.** "Nothing to book right now." [SITE] Actual quotes [INTERVIEW]:
   | Service | Price | Notes |
   |---|---|---|
