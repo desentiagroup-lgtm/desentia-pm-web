@@ -5,6 +5,8 @@
 > **Contact for all copy:** (202) 335-1534 · info@thepremierpermits.com
 > **Rule for every marketing skill:** use the customer words in §3 and the voice in §7. Don't make claims that §6 marks as unproven.
 
+> **Instagram:** @thepremierpermits
+
 ---
 
 ## 1. What we sell

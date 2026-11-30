@@ -1,5 +1,7 @@
 # Instagram profiles: Premier Permits & DeSentia Group
 
+**Handles:** Premier Permits = [@thepremierpermits](https://www.instagram.com/thepremierpermits) · DeSentia Group = [@dg_propmanagement](https://www.instagram.com/dg_propmanagement)
+
 Two separate accounts, one per brand. Mixing permits and property management in one bio makes both less clear. Each account points to the other through **one highlight**, not the bio.
 
 Character counts are checked: names are 30 characters max and bios 150 max, including line breaks. No pricing, no speed promises, no numbers we can't back up.
@@ -11,10 +13,10 @@ Character counts are checked: names are 30 characters max and bios 150 max, incl
 ### Name field (searchable, ≤30)
 | Option | Chars |
 |---|---|
-| **Premier Permits \| MD & DC** ← use this | 25 |
-| Permit Expediter \| MD & DC | 26 |
+| Premier Permits \| MD & DC | 25 |
+| **Permit Expediter \| MD & DC** ← use this (the handle already says Premier Permits) | 26 |
 
-The name field is searchable on Instagram. If the handle already says "premierpermits", use the second option so "permit expediter" becomes a searchable keyword too.
+The name field is searchable on Instagram. The handle **@thepremierpermits** already carries the brand name, so the second option ("Permit Expediter | MD & DC") is the stronger pick. It adds "permit expediter" as a searchable keyword without repeating the brand.
 
 ### Bio: 3 versions
 **A. The stuck permit (recommended)**: 128 chars
@@ -61,7 +63,7 @@ Link to **one page with one job**: a form titled *"Send me your permit number"* 
 | **Occupancy** | Occupancy permits (U&O) for rentals, commercial spaces, change of use |
 | **Counties** | One slide per region: Baltimore area, Capital region, Southern MD, Western MD, Eastern Shore |
 | **FAQ** | "Can you make the county go faster?" (honest no) · "How much?" (quoted per job) · "What do you need from me?" |
-| **Rentals** | Points to **@DeSentia** for owners who need a manager after the occupancy permit |
+| **Rentals** | Points to **@dg_propmanagement** for owners who need a manager after the occupancy permit |
 
 ### Pinned posts (3)
 1. **Who I am**: talking to camera. "I file and follow up on permits in every county in Maryland and DC. Here's what I actually do."
@@ -75,7 +77,7 @@ Link to **one page with one job**: a form titled *"Send me your permit number"* 
 ### Name field (searchable, ≤30)
 | Option | Chars |
 |---|---|
-| **DeSentia \| Property Management** ← use this | 30 |
+| **DeSentia \| Property Management** ← use this (the handle says "propmanagement" but not "DeSentia", so the name field carries the brand) | 30 |
 | DeSentia \| MD & DC Rentals | 26 |
 
 ### Bio: 3 versions
@@ -117,7 +119,7 @@ Link to **/switching-property-managers** if you use bio A, or **/request-a-quote
 | **Leasing** | Screening and underwriting, plus the guarantee in exact wording: *"If a tenant we place is evicted within 6 months, we'll place the next tenant free."* |
 | **Court** | Failure-to-pay-rent and holdovers, Maryland District Court and DC Superior Court |
 | **Areas** | The 13 jurisdictions: Baltimore City and County, Anne Arundel, Howard, Harford, Carroll, PG, Montgomery, Charles, Frederick, Cecil, Queen Anne's, DC |
-| **Renovations** | Before/after photos, plus permits through **@PremierPermits** |
+| **Renovations** | Before/after photos, plus permits through **@thepremierpermits** |
 
 ### Pinned posts (3)
 1. **The question**: "Can your manager hand you the lease, the rental license and the lead certificate today?" (the caption from the skill test).
