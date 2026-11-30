@@ -129,7 +129,18 @@ Proof points (doors, permits pulled, average approval time, tenant retention, ye
 
 **As it is now [SITE]:** generic, safe, template-sounding ("Ease, Speed & Efficiency", "can-do attitude", "premier permit expediting service"). Blog posts read like AI filler with no Baltimore-specific detail.
 **Proposed [GUESS]:** direct, operator-to-operator, specific. Use numbers and named city processes (ePermits, U&O, Housing inspections), and no fluff. Plain English for homeowners, shorthand (DOM, NOI, CO/U&O, BRRRR) only for investor-facing copy.
-Words to always / never use: [MISSING]
+### Premier Permits voice [INTERVIEW]: the owner on the phone with a client
+- **Direct, calm, specific.** Plain English. Give a straight answer on cost and timing.
+- Every message should make clear three things: **what's holding it up, what we can handle, and what we need from the client.**
+- **Be honest about the city.** If something depends on the county or city, say so. Never promise approval dates we don't control.
+- The same voice works for all three buyers: a homeowner pulling a first permit, an investor trying to close, a contractor waiting to start.
+- **Reference line, in the owner's own words:**
+  > "Already filed and still waiting? Send me the permit number and the last comment you received. I'll take a look and tell you what needs to happen next."
+- Pattern to copy: open on the reader's situation → ask for one concrete thing → promise a specific next step.
+- First person ("I'll take a look") is fine. It sounds like a person, not an agency.
+- Avoid [GUESS, based on the voice above]: "premier", "seamless", "hassle-free", "ease, speed & efficiency", "navigate the maze", "unlock the secrets", and any guaranteed timelines.
+
+DeSentia words to always / never use: [MISSING]
 
 ---
 
