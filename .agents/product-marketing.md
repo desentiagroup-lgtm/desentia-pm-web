@@ -49,7 +49,7 @@
 - Door count, typical client size, best client profile: [MISSING]
 
 ### Premier Permits [SITE + GUESS]
-- Stated: "homeowners, contractors, and investors" in Baltimore.
+- Stated, and confirmed in interview: **homeowners, real estate investors, and general contractors.** The GC is one example, not the only buyer.
 - Likely the real money [GUESS]: GCs and trade contractors with repeat filings, and investors who need U&O to rent a unit or have to clear violations before closing or refinancing.
 - **Service area [INTERVIEW]: the DMV.** Maryland jurisdictions + Washington, DC. Jobs so far: Baltimore City, Anne Arundel County. Virginia is nominally covered, but there's no real business there, so **don't advertise Virginia**. Marketing should name Baltimore City, Anne Arundel, and DC, plus other MD counties as they get proven.
 
@@ -94,6 +94,7 @@ DeSentia verbatim phrases: [MISSING]
 **DeSentia [GUESS]:** Maryland/Baltimore PM firms (e.g. Real Property Management franchises, Bay Management Group, Evernest, Mynd), local one-person PM shops, and the owner self-managing with tools like TurboTenant or Avail.
 **Premier [GUESS]:** other Baltimore permit expediters, architects/engineers who file for clients, contractors who file themselves, and the do-it-yourself route through the Baltimore City ePermits portal.
 Who you actually lose deals to: [MISSING]
+**Premier's main competitor, confirmed [INTERVIEW]: the client doing it themselves.** The GC was handling his own revision: "I had tried calling him when submitting the revision." He also checked the reviewer's voicemail himself. Copy should contrast with that: *you're calling reviewers and getting voicemail; we track it and push it.* Who handled his earlier permits is unknown.
 
 ---
 
@@ -117,6 +118,7 @@ Proof points (doors, permits pulled, average approval time, tenant retention, ye
   | Residential building permit filing | **$500 flat** | Porch-to-sunroom, Anne Arundel County. County fees ($460.95) billed separately. Fee waived as a first-time-client courtesy. |
   | Use & Occupancy permit | **$1,000 flat**: $300 upfront, $700 at filing | Franklintown Rd, Baltimore City. Includes inspection coordination + city follow-up through issuance. Stamped drawings extra. |
   | Follow-up on an already-filed permit | **$250 flat** | Follow-up-only option quoted to a GC (Broadmoor project). |
+  - **Pricing model [INTERVIEW]: scoped per job**, based on what's already been filed and what the client needs handled. The figures above are real quotes, **not a published rate card**. Copy can say "from $250" / "from $500", but never present them as fixed prices.
   - Government fees are always passed through on top.
   - Standard commercial occupancy price: not set yet [MISSING].
   - Pricing notes [GUESS]: (1) Stop waiving the full fee. Offer "first permit $250 off" so the GC still sees a real price anchor. (2) $250 for chasing a stuck permit is cheap compared with a GC's crew sitting idle; test $350–$500. (3) Repeat GCs → monthly retainer (e.g. N filings + unlimited status checks).
