@@ -83,7 +83,7 @@ Link to **one page with one job**: a form titled *"Send me your permit number"* 
 ### Bio: 3 versions
 **A. Recommended (updated after the profile audit): the call to action shows before the "…more" cutoff**
 ```
-Property management for owners
+Rental property management
 Leasing • Rent • Compliance • Court
 Licensed MD | DC | VA
 👇 Switching managers? DM "SWITCH"
