@@ -1,0 +1,145 @@
+# Product Marketing Context
+
+> **Status: DRAFT v0.1.** Built from desentiagroup.com and thepremierpermits.com on 2026-11-30, before the founder interview.
+> Tags: **[SITE]** = taken from the live site · **[GUESS]** = my inference, needs confirming · **[MISSING]** = nothing to go on, interview needed.
+> Marketing skills: read this file before writing any copy. Where it conflicts with an older brief, this file wins.
+
+---
+
+## 0. Company structure
+
+| Brand | What it is | Site | Phone / email on site |
+|---|---|---|---|
+| **DeSentia Group** | Property management, leasing, renovation/construction management, investor deal flow | desentiagroup.com (GoDaddy) | 1 (888) 266-6855 · info@DeSentiaGroup.com [SITE] |
+| **Premier Permits** | Permit expediting, Baltimore | thepremierpermits.com (Wix) | 202-909-0889 · info@thepremierpermits.com [SITE] |
+
+- Premier Permits blog posts are bylined "DeSentia Group", so DeSentia is the parent and Premier is a sister brand. [SITE]
+- Strategic link: DeSentia's renovation clients need permits, and Premier's investor/landlord clients need management. Both brands can refer work to each other. [GUESS]
+- Which brand is the priority for marketing spend? [MISSING]
+
+---
+
+## 1. What we sell
+
+### DeSentia Group [SITE]
+1. **Full property management:** "tailored to your needs, with a full-time support and maintenance staff." Property types: rental portfolios, single-family dwellings, condominiums, co-operatives, apartment buildings.
+2. **On-demand services:** "From Landlord/Tenant court to yard clean up." Includes a landscaping department ("Our Landscaping Department Powered By ___", the partner name is blank on the site).
+3. **Leasing / tenant placement:** "Our top agents and underwriters carefully go thru the tenant application." Comes with a **6-month guarantee**.
+4. **Renovation / construction management:** "Buying a fixer upper and need a team to manage the construction?"
+5. **Investor offering:** "Get exclusive access to off market properties." Includes an investor mailing list. (The Investment Opportunities page is empty.)
+
+### Premier Permits [SITE]
+1. **Building permit expediting** (residential + commercial): application prep, document upload, city review monitoring, response to corrections.
+2. **MEP permit expediting:** electrical, plumbing, HVAC, coordinated with licensed contractors.
+3. **Use & Occupancy (U&O) permits:** residential U&O, commercial U&O, change-of-use support.
+4. **Permit research & violation support:** permit history, open/expired permits, open violations, next-step guidance.
+
+**One-liners (draft) [GUESS]**
+- DeSentia: *Hands-on property and renovation management for rental investors in Maryland and New York, with tenant placement backed by a 6-month guarantee.*
+- Premier: *Baltimore permit expediting. We prepare, file, track and fix your building, MEP and U&O permits so your project doesn't sit at the city.*
+
+---
+
+## 2. Who buys (ICP)
+
+### DeSentia Group
+- **Primary [GUESS]:** small-to-mid rental investors (1–50 doors), often out-of-area or out-of-state, who own SFRs/small multifamily in Maryland. The site's "No matter where you are in the world" line points at remote owners.
+- **Secondary [GUESS]:** fix-and-flip / BRRRR investors who need a construction manager, and condo/co-op boards (NYC).
+- **Locations claimed:** "New York City, Maryland & Toronto, Canada." [SITE] Where are the doors actually under management today? [MISSING]
+- Door count, typical client size, best client profile: [MISSING]
+
+### Premier Permits [SITE + GUESS]
+- Stated: "homeowners, contractors, and investors" in Baltimore.
+- Likely the real money [GUESS]: GCs and trade contractors with repeat filings, and investors who need U&O to rent a unit or have to clear violations before closing or refinancing.
+- Jurisdictions beyond Baltimore City (Baltimore County, PG, Montgomery, DC; the 202 phone number hints at DC): [MISSING]
+
+---
+
+## 3. Customer problems: in their words
+
+> Everything below is **site/blog copy, not customer language**. It's how *we* describe the pain. The interview needs to replace it with what customers actually say.
+
+**DeSentia [SITE-derived]**
+- Bad tenants and placements that don't work out (implied by the 6-month guarantee).
+- Owners who aren't nearby and can't handle things themselves ("No matter where you are in the world").
+- Hassle: "We are available 24/7 hassle free!"
+- Renovation projects that run off the rails without a manager.
+
+**Premier [SITE-derived]**
+- "Navigating the permit approval process can feel like wandering through a maze… red tape, confusing regulations, and endless paperwork."
+- "slow and frustrating"
+- Delays, corrections and comments from the city, unclear next steps on violations.
+- Unpermitted work "can lead to complications when selling or refinancing."
+
+**Verbatim customer phrases: [MISSING]. This is the highest-priority gap.**
+
+---
+
+## 4. Competitors & alternatives
+
+**DeSentia [GUESS]:** Maryland/Baltimore PM firms (e.g. Real Property Management franchises, Bay Management Group, Evernest, Mynd), local one-person PM shops, and the owner self-managing with tools like TurboTenant or Avail.
+**Premier [GUESS]:** other Baltimore permit expediters, architects/engineers who file for clients, contractors who file themselves, and the do-it-yourself route through the Baltimore City ePermits portal.
+Who you actually lose deals to: [MISSING]
+
+---
+
+## 5. How we're different
+
+**Claims on the site [SITE]**
+- DeSentia: 6-month tenant guarantee · full-time support + maintenance staff · on-demand services from L/T court to yard work · in-house landscaping · construction-management expertise · 24/7 · off-market deal access for investors.
+- Premier: Baltimore-local · end-to-end (prep → submission → tracking → corrections) · violation research.
+
+**Real moat [GUESS]:** one operator group that can **buy → permit → renovate → lease → manage**. Most PM firms can't manage construction, and most expediters don't know what a landlord needs next. Nobody's selling that combination on either site yet.
+Proof points (doors, permits pulled, average approval time, tenant retention, years in business, licenses): [MISSING]
+
+---
+
+## 6. Pricing
+
+- DeSentia: **not published.** [MISSING] (Management %, leasing fee, renovation-management fee, what the guarantee actually covers.)
+- Premier: **not published.** "Nothing to book right now." [SITE] [MISSING] (Flat fee per permit? Hourly? Rush tier? City fees passed through?)
+
+---
+
+## 7. Brand voice
+
+**As it is now [SITE]:** generic, safe, template-sounding ("Ease, Speed & Efficiency", "can-do attitude", "premier permit expediting service"). Blog posts read like AI filler with no Baltimore-specific detail.
+**Proposed [GUESS]:** direct, operator-to-operator, specific. Use numbers and named city processes (ePermits, U&O, Housing inspections), and no fluff. Plain English for homeowners, shorthand (DOM, NOI, CO/U&O, BRRRR) only for investor-facing copy.
+Words to always / never use: [MISSING]
+
+---
+
+## 8. Proof & social proof
+
+- Premier testimonials: "The team was very professional and made the process easy." (Jane Smith, Homeowner) and "Their expertise saved me a lot of time during my project." (no name) [SITE]. ⚠️ "Jane Smith" reads as Wix template text. Confirm these are real or remove them.
+- DeSentia: before/after renovation section (images). No reviews on the site. [SITE]
+- Google reviews, case studies, numbers: [MISSING]
+
+---
+
+## 9. Website problems that undercut all marketing (fix before running traffic)
+
+**Premier Permits**
+- Header still shows Wix placeholders: **info@mysite.com** and **123-456-7890**.
+- Footer reads **"© 2035."**
+- Privacy, Terms, Refund and Accessibility pages are unedited Wix templates ("[enter organization / business name]").
+- Book Online: "Nothing to book right now." The booking form is empty. **There's no working conversion path.**
+- The likely template testimonial (see §8).
+
+**DeSentia Group**
+- Pages render the text **"Signed in as: filler@godaddy.com."**
+- Investors, News & Updates and "Our Rentals" pages are empty ("Search listing coming soon").
+- "Landscaping Department Powered By" has no partner named.
+- No pricing and no reviews. The 888 vs 202 numbers across the two brands have no explanation.
+
+---
+
+## 10. Open questions (interview queue)
+1. Which brand is the marketing priority, and should each brand get its own file?
+2. Exact customer words, for each brand.
+3. Real ICP and current client mix.
+4. Pricing.
+5. Who you lose to.
+6. Proof numbers.
+7. Service area for each brand.
+8. Voice dos and don'ts.
