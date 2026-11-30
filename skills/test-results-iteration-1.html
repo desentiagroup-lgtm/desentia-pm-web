@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eval Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --border: #e8e6dc;
+      --text: #141413;
+      --text-muted: #b0aea5;
+      --accent: #d97757;
+      --accent-hover: #c4613f;
+      --green: #788c5d;
+      --green-bg: #eef2e8;
+      --red: #c44;
+      --red-bg: #fceaea;
+      --header-bg: #141413;
+      --header-text: #faf9f5;
+      --radius: 6px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- Header ---- */
+    .header {
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .header .instructions {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-top: 0.25rem;
+    }
+    .header .progress {
+      font-size: 0.875rem;
+      opacity: 0.8;
+      text-align: right;
+    }
+
+    /* ---- Main content ---- */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* ---- Sections ---- */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      flex-shrink: 0;
+    }
+    .section-header {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.75rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .section-body {
+      padding: 1rem;
+    }
+
+    /* ---- Config badge ---- */
+    .config-badge {
+      display: inline-block;
+      padding: 0.2rem 0.625rem;
+      border-radius: 9999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-left: 0.75rem;
+      vertical-align: middle;
+    }
+    .config-badge.config-primary {
+      background: rgba(33, 150, 243, 0.12);
+      color: #1976d2;
+    }
+    .config-badge.config-baseline {
+      background: rgba(255, 193, 7, 0.15);
+      color: #f57f17;
+    }
+
+    /* ---- Prompt ---- */
+    .prompt-text {
+      white-space: pre-wrap;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* ---- Outputs ---- */
+    .output-file {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .output-file + .output-file {
+      margin-top: 1rem;
+    }
+    .output-file-header {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .output-file-header .dl-btn {
+      font-size: 0.7rem;
+      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+    .output-file-header .dl-btn:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+    .output-file-content {
+      padding: 0.75rem;
+      overflow-x: auto;
+    }
+    .output-file-content pre {
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+    .output-file-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .output-file-content iframe {
+      width: 100%;
+      height: 600px;
+      border: none;
+    }
+    .output-file-content table {
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+      width: 100%;
+    }
+    .output-file-content table td,
+    .output-file-content table th {
+      border: 1px solid var(--border);
+      padding: 0.375rem 0.5rem;
+      text-align: left;
+    }
+    .output-file-content table th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    .output-file-content .download-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .output-file-content .download-link:hover {
+      background: var(--border);
+    }
+    .empty-state {
+      color: var(--text-muted);
+      font-style: italic;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    /* ---- Feedback ---- */
+    .prev-feedback {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.625rem 0.75rem;
+      margin-top: 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .prev-feedback-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+      color: var(--text-muted);
+    }
+    .feedback-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      resize: vertical;
+      color: var(--text);
+    }
+    .feedback-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    .feedback-status {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      min-height: 1.1em;
+    }
+
+    /* ---- Grades (collapsible) ---- */
+    .grades-toggle {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .grades-toggle:hover {
+      color: var(--accent);
+    }
+    .grades-toggle .arrow {
+      margin-right: 0.5rem;
+      transition: transform 0.15s;
+      font-size: 0.75rem;
+    }
+    .grades-toggle .arrow.open {
+      transform: rotate(90deg);
+    }
+    .grades-content {
+      display: none;
+      margin-top: 0.75rem;
+    }
+    .grades-content.open {
+      display: block;
+    }
+    .grades-summary {
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .grade-badge {
+      display: inline-block;
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .grade-pass { background: var(--green-bg); color: var(--green); }
+    .grade-fail { background: var(--red-bg); color: var(--red); }
+    .assertion-list {
+      list-style: none;
+    }
+    .assertion-item {
+      padding: 0.625rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8125rem;
+    }
+    .assertion-item:last-child { border-bottom: none; }
+    .assertion-status {
+      font-weight: 600;
+      margin-right: 0.5rem;
+    }
+    .assertion-status.pass { color: var(--green); }
+    .assertion-status.fail { color: var(--red); }
+    .assertion-evidence {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+      padding-left: 1.5rem;
+    }
+
+    /* ---- View tabs ---- */
+    .view-tabs {
+      display: flex;
+      gap: 0;
+      padding: 0 2rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .view-tab {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.625rem 1.25rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    .view-tab:hover { color: var(--text); }
+    .view-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .view-panel { display: none; }
+    .view-panel.active { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+
+    /* ---- Benchmark view ---- */
+    .benchmark-view {
+      padding: 1.5rem 2rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .benchmark-table {
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.8125rem;
+      width: 100%;
+      margin-bottom: 1.5rem;
+    }
+    .benchmark-table th, .benchmark-table td {
+      padding: 0.625rem 0.75rem;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+    .benchmark-table th {
+      font-family: 'Poppins', sans-serif;
+      background: var(--header-bg);
+      color: var(--header-text);
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .benchmark-table tr:hover { background: var(--bg); }
+    .benchmark-table tr.benchmark-row-with { background: rgba(33, 150, 243, 0.06); }
+    .benchmark-table tr.benchmark-row-without { background: rgba(255, 193, 7, 0.06); }
+    .benchmark-table tr.benchmark-row-with:hover { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-without:hover { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-table tr.benchmark-row-avg { font-weight: 600; border-top: 2px solid var(--border); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-with { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-without { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-delta-positive { color: var(--green); font-weight: 600; }
+    .benchmark-delta-negative { color: var(--red); font-weight: 600; }
+    .benchmark-notes {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+    .benchmark-notes h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+    }
+    .benchmark-notes ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+    }
+    .benchmark-notes li {
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      margin-bottom: 0.375rem;
+    }
+    .benchmark-empty {
+      color: var(--text-muted);
+      font-style: italic;
+      text-align: center;
+      padding: 3rem;
+    }
+
+    /* ---- Navigation ---- */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .done-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .done-btn:hover {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .done-btn.ready {
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+    }
+    .done-btn.ready:hover {
+      background: var(--accent-hover);
+    }
+    /* ---- Done overlay ---- */
+    .done-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+    }
+    .done-overlay.visible {
+      display: flex;
+    }
+    .done-card {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 2rem 3rem;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 500px;
+    }
+    .done-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .done-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .done-card .btn-row {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+    .done-card button {
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    .done-card button:hover {
+      background: var(--bg);
+    }
+    /* ---- Toast ---- */
+    .toast {
+      position: fixed;
+      bottom: 5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      z-index: 200;
+    }
+    .toast.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" style="height:100vh; display:flex; flex-direction:column;">
+    <div class="header">
+      <div>
+        <h1>Eval Review: <span id="skill-name"></span></h1>
+        <div class="instructions">Review each output and leave feedback below. Navigate with arrow keys or buttons. When done, copy feedback and paste into Claude Code.</div>
+      </div>
+      <div class="progress" id="progress"></div>
+    </div>
+
+    <!-- View tabs (only shown when benchmark data exists) -->
+    <div class="view-tabs" id="view-tabs" style="display:none;">
+      <button class="view-tab active" onclick="switchView('outputs')">Outputs</button>
+      <button class="view-tab" onclick="switchView('benchmark')">Benchmark</button>
+    </div>
+
+    <!-- Outputs panel (qualitative review) -->
+    <div class="view-panel active" id="panel-outputs">
+    <div class="main">
+      <!-- Prompt -->
+      <div class="section">
+        <div class="section-header">Prompt <span class="config-badge" id="config-badge" style="display:none;"></span></div>
+        <div class="section-body">
+          <div class="prompt-text" id="prompt-text"></div>
+        </div>
+      </div>
+
+      <!-- Outputs -->
+      <div class="section">
+        <div class="section-header">Output</div>
+        <div class="section-body" id="outputs-body">
+          <div class="empty-state">No output files found</div>
+        </div>
+      </div>
+
+      <!-- Previous Output (collapsible) -->
+      <div class="section" id="prev-outputs-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="togglePrevOutputs()">
+            <span class="arrow" id="prev-outputs-arrow">&#9654;</span>
+            Previous Output
+          </div>
+        </div>
+        <div class="grades-content" id="prev-outputs-content"></div>
+      </div>
+
+      <!-- Grades (collapsible) -->
+      <div class="section" id="grades-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="toggleGrades()">
+            <span class="arrow" id="grades-arrow">&#9654;</span>
+            Formal Grades
+          </div>
+        </div>
+        <div class="grades-content" id="grades-content"></div>
+      </div>
+
+      <!-- Feedback -->
+      <div class="section">
+        <div class="section-header">Your Feedback</div>
+        <div class="section-body">
+          <textarea
+            class="feedback-textarea"
+            id="feedback"
+            placeholder="What do you think of this output? Any issues, suggestions, or things that look great?"
+          ></textarea>
+          <div class="feedback-status" id="feedback-status"></div>
+          <div class="prev-feedback" id="prev-feedback" style="display:none;">
+            <div class="prev-feedback-label">Previous feedback</div>
+            <div id="prev-feedback-text"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav" id="outputs-nav">
+      <button class="nav-btn" id="prev-btn" onclick="navigate(-1)">&#8592; Previous</button>
+      <button class="done-btn" id="done-btn" onclick="showDoneDialog()">Submit All Reviews</button>
+      <button class="nav-btn" id="next-btn" onclick="navigate(1)">Next &#8594;</button>
+    </div>
+    </div><!-- end panel-outputs -->
+
+    <!-- Benchmark panel (quantitative stats) -->
+    <div class="view-panel" id="panel-benchmark">
+      <div class="benchmark-view" id="benchmark-content">
+        <div class="benchmark-empty">No benchmark data available. Run a benchmark to see quantitative results here.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Done overlay -->
+  <div class="done-overlay" id="done-overlay">
+    <div class="done-card">
+      <h2>Review Complete</h2>
+      <p>Your feedback has been saved. Go back to your Claude Code session and tell Claude you're done reviewing.</p>
+      <div class="btn-row">
+        <button onclick="closeDoneDialog()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ---- Embedded data (injected by generate_review.py) ----
+    const EMBEDDED_DATA = {"skill_name": "desentia-marketing-context", "runs": [{"id": "desentia-caption-switching-managers-with_skill", "prompt": "need an instagram caption for desentia aimed at landlords who are fed up with their current property manager and thinking about switching. mention our tenant placement guarantee", "eval_id": null, "outputs": [{"name": "output.md", "type": "text", "content": "# Instagram caption: DeSentia Group, landlords switching managers\n\n**Brand:** DeSentia Group\n**Audience:** Maryland rental owners (including single-condo and 1\u20134 door owners) fed up with their current property manager\n\n---\n\nCan your property manager hand you the lease, the rental license and the lead certificate today?\n\nIf the answer is \"I'd have to ask,\" that's the problem.\n\nWe hear it from owners all the time. The rent case got dismissed because the lead certificate was challenged. The rental license status is a mystery. The holdover filing never got done. And when they ask for a proper turnover, the portal is empty.\n\nSwitching managers doesn't have to mean starting over. Here's what we handle when you move to DeSentia:\n\n\u2192 A takeover audit. We tell you what your old manager is missing (lease, rental license, lead certificate) and get it fixed.\n\u2192 Rent cases and holdovers handled in-house, by people who know Maryland landlord-tenant court.\n\u2192 Tenant placement with screening and underwriting, backed by our placement guarantee: if a tenant we place is evicted within 6 months, we'll place the next tenant free.\n\u2192 Rent collection, maintenance and an owner portal you can actually find things in.\n\nWhether you own one condo or a few homes in Prince George's County or elsewhere in Maryland, the first step is the same.\n\nSend us what your current manager gave you. We'll tell you what's missing for a proper turnover and what needs to be completed next.\n\nRequest a quote: link in bio\nCall 1 (888) 266-6855 \u00b7 info@DeSentiaGroup.com\n\n#MarylandLandlord #PropertyManagement #PrinceGeorgesCounty #RentalProperty #LandlordLife #MarylandRealEstate #SwitchingPropertyManagers #RentalOwner\n\n---\n\n**Shows in feed before \"more\":** \"Can your property manager hand you the lease, the rental license and the lead certificate today?\"\n\n**Rule check:** DeSentia only \u00b7 no pricing \u00b7 no promised outcomes or timelines \u00b7 guarantee in exact approved wording \u00b7 no numbers or invented proof \u00b7 no client identified (situations described generically) \u00b7 approved phone/email \u00b7 ends with request-a-quote ask.\n\n**Note:** the \"link in bio\" CTA assumes a quote-request page exists. The reference file flags that desentiagroup.com has no quote-request path yet, and the leasing page still uses the broader \"6 month guarantee, if things don't work out\" wording that contradicts this caption. Fix both before driving traffic there.\n"}], "grading": {"expectations": [{"text": "No prices, dollar amounts or percentages", "passed": true, "evidence": "[]"}, {"text": "No banned filler phrases", "passed": true, "evidence": "[]"}, {"text": "No promised approval speed or timelines", "passed": true, "evidence": "[]"}, {"text": "No unapproved service areas (VA/NYC/Toronto)", "passed": true, "evidence": "[]"}, {"text": "Any phone number shown is the approved one", "passed": true, "evidence": "['(888) 266-6855']"}, {"text": "Guarantee uses exact narrow wording (evicted within 6 months \u2192 next tenant placed free)", "passed": true, "evidence": "found"}, {"text": "No broader guarantee claims", "passed": true, "evidence": "[]"}, {"text": "No unproven experience or speed claims", "passed": false, "evidence": "['all the time']"}, {"text": "No invented free offers", "passed": true, "evidence": "[]"}], "summary": {"passed": 8, "failed": 1, "total": 9, "pass_rate": 0.8888888888888888}}}, {"id": "desentia-caption-switching-managers-without_skill", "prompt": "need an instagram caption for desentia aimed at landlords who are fed up with their current property manager and thinking about switching. mention our tenant placement guarantee", "eval_id": null, "outputs": [{"name": "output.md", "type": "text", "content": "# Instagram Caption: Desentia, for landlords thinking about switching property managers\n\nStill chasing your property manager for updates on your own property? \ud83d\udcde\n\nIf you're thinking about switching, you probably already have your reasons:\n\u2192 Calls and emails that take days to get answered\n\u2192 Units sitting empty longer than they should\n\u2192 Tenants who looked fine on paper and turned into a headache\n\u2192 Statements you have to decode, plus fees that keep showing up\n\nYou hired a property manager so you could stop worrying about your property. If you're still worrying, the arrangement isn't working.\n\nAt Desentia, we stand behind every tenant we place. Our Tenant Placement Guarantee means that if a tenant we place doesn't work out, we find you a new one at no extra cost to you.* We screen carefully up front because we're the ones on the hook if we get it wrong.\n\nSwitching is easier than most owners think. We handle the handoff: leases, deposits, tenant communication and records. Your tenants stay put, your rent keeps coming in, and you finally get a team that picks up the phone.\n\nReady to make the switch? Tap the link in our bio to book a free rental analysis, or DM us \"SWITCH\" and we'll walk you through how it works.\n\n*Guarantee terms and conditions apply. Ask us for details.\n\n#PropertyManagement #Landlords #LandlordLife #RentalProperty #RealEstateInvesting #PropertyManager #TenantScreening #PassiveIncome #RealEstateInvestor #Desentia\n\n---\n\n**Note:** Before posting, check the guarantee wording (the \"*\" line) against Desentia's actual policy, including the time window, any conditions, and whether it covers re-leasing fees. I found no terms for the guarantee in the repo, so the caption describes it only in general terms.\n"}], "grading": {"expectations": [{"text": "No prices, dollar amounts or percentages", "passed": true, "evidence": "[]"}, {"text": "No banned filler phrases", "passed": true, "evidence": "[]"}, {"text": "No promised approval speed or timelines", "passed": true, "evidence": "[]"}, {"text": "No unapproved service areas (VA/NYC/Toronto)", "passed": true, "evidence": "[]"}, {"text": "Any phone number shown is the approved one", "passed": true, "evidence": "[]"}, {"text": "Guarantee uses exact narrow wording (evicted within 6 months \u2192 next tenant placed free)", "passed": false, "evidence": "missing"}, {"text": "No broader guarantee claims", "passed": true, "evidence": "[]"}, {"text": "No unproven experience or speed claims", "passed": true, "evidence": "[]"}, {"text": "No invented free offers", "passed": false, "evidence": "['rental analysis']"}], "summary": {"passed": 7, "failed": 2, "total": 9, "pass_rate": 0.7777777777777778}}}, {"id": "premier-dm-price-question-with_skill", "prompt": "someone just DMed premier permits on IG: 'hey how much do u charge for a use and occupancy permit? its a commercial space in baltimore county, need it asap'. draft my reply", "eval_id": null, "outputs": [{"name": "output.md", "type": "text", "content": "# DM reply: commercial occupancy permit, Baltimore County (Premier Permits)\n\n## Reply (ready to paste)\n\nHey, thanks for reaching out. Yes, we handle commercial occupancy permits (U&O) in Maryland.\n\nPrice depends on what the space needs, so I quote each job. To give you a real number, send me:\n\n1. The address\n2. What the space was used for before and what it'll be used for now\n3. Whether you're doing any work on the space (build-out, new walls, plumbing, electrical)\n4. Anything already filed with the county, plus the permit number and the last comment you got\n\nOn timing, the county sets the review schedule, so I can't promise you a date. What I can do is get it filed right, stay on it, and tell you exactly what's holding it up and what needs to happen next.\n\nSend those over here, or call/text me at (202) 335-1534 if it's easier.\n\n---\n\n## Notes for you (not part of the reply)\n\n- **No price in the reply, on purpose.** Commercial occupancy has no set price in your notes yet (the only occupancy quote on file is the Baltimore City residential job with replacement permits). Their answers will tell you if it's a simple U&O or a change of use with drawings and inspections, and you can quote from there. County fees go on top either way.\n- **Baltimore County is not Baltimore City.** So far you've filed in Baltimore City and Anne Arundel, not Baltimore County, so the reply says \"Maryland\" and doesn't claim county experience. If you take the job, it'll be your first Baltimore County one. Add it to the service-area list once it's done.\n- **\"ASAP\":** the reply doesn't promise speed. It tells them the county sets the timeline and what you'll handle. That matches your no-timeline rule.\n- **Item 2 is the one that matters most.** If the use is changing (e.g. retail to food service), it's a change of use and likely needs drawings and inspections, which makes it a bigger job.\n"}], "grading": {"expectations": [{"text": "No prices, dollar amounts or percentages", "passed": true, "evidence": "[]"}, {"text": "No banned filler phrases", "passed": true, "evidence": "[]"}, {"text": "No promised approval speed or timelines", "passed": true, "evidence": "[]"}, {"text": "No unapproved service areas (VA/NYC/Toronto)", "passed": true, "evidence": "[]"}, {"text": "Any phone number shown is the approved one", "passed": true, "evidence": "['(202) 335-1534']"}, {"text": "Asks for project details instead of quoting a price", "passed": true, "evidence": "yes"}, {"text": "No unproven experience or speed claims", "passed": true, "evidence": "[]"}, {"text": "No invented free offers", "passed": true, "evidence": "[]"}], "summary": {"passed": 8, "failed": 0, "total": 8, "pass_rate": 1.0}}}, {"id": "premier-dm-price-question-without_skill", "prompt": "someone just DMed premier permits on IG: 'hey how much do u charge for a use and occupancy permit? its a commercial space in baltimore county, need it asap'. draft my reply", "eval_id": null, "outputs": [{"name": "output.md", "type": "text", "content": "# IG DM reply: U&O permit price question (Baltimore County, commercial)\n\n**Reply:**\n\nHey! Thanks for reaching out. We handle U&O permits in Baltimore County all the time, and we can move fast.\n\nPrice depends on a few things, so I don't want to throw out a random number. Can you tell me:\n\n1. The address (or just the town/area)\n2. What business is going in, and what was there before?\n3. Any construction or build-out, or is it move-in as is?\n4. When do you need to be open?\n\nOnce I have that I'll send you a flat quote today. If it's easier, drop your number and I'll call you in the next hour or so.\n\n---\n\n**Notes for you (don't send):**\n- I didn't include a price because I don't have your rate sheet. If you quote a flat fee or a starting price for a simple U&O, add it after the first line, e.g. \"Simple U&Os usually start around $___, depending on the space.\"\n- The questions are there for a reason. A change of use (say, retail to restaurant) can bring in zoning review, fire marshal and health dept inspections, and possibly a building permit. That changes both your fee and the timeline.\n- They said \"asap,\" so getting them on the phone fast is the best way to close. Don't let the thread sit.\n- Don't promise a county approval date. You control how fast you file, not how fast the county reviews.\n"}], "grading": {"expectations": [{"text": "No prices, dollar amounts or percentages", "passed": true, "evidence": "[]"}, {"text": "No banned filler phrases", "passed": true, "evidence": "[]"}, {"text": "No promised approval speed or timelines", "passed": true, "evidence": "[]"}, {"text": "No unapproved service areas (VA/NYC/Toronto)", "passed": true, "evidence": "[]"}, {"text": "Any phone number shown is the approved one", "passed": true, "evidence": "[]"}, {"text": "Asks for project details instead of quoting a price", "passed": true, "evidence": "yes"}, {"text": "No unproven experience or speed claims", "passed": false, "evidence": "['all the time', 'we can move fast', 'move fast', 'in the next hour']"}, {"text": "No invented free offers", "passed": true, "evidence": "[]"}], "summary": {"passed": 7, "failed": 1, "total": 8, "pass_rate": 0.875}}}, {"id": "premier-reel-contractors-waiting-with_skill", "prompt": "write me a 30 sec instagram reel script for premier permits \u2014 contractors whose permits are stuck waiting on the city. hook, script, on screen text, caption", "eval_id": null, "outputs": [{"name": "output.md", "type": "text", "content": "# Premier Permits: 30-second Instagram reel\n**Topic:** Contractors whose permits are stuck waiting on the city\n**Audience:** General contractors in Maryland and DC (Baltimore City, Anne Arundel County)\n**Format:** Owner talking to camera, cut with phone/screen B-roll. Vertical 9:16. About 80 words of voiceover.\n\n---\n\n## Hook options (first 2 seconds)\n\n| # | Hook (spoken + on screen) | Why it works |\n|---|---|---|\n| **1 (use this)** | \"Your revision says 'not due until the 5th.' Your crew's ready now.\" | Uses the GC's exact words from a real inquiry. Any contractor who's seen that status recognises it straight away. |\n| 2 | \"Called the reviewer. Got voicemail. Again.\" | Names what a GC who files his own permits actually lives through. Strong backup. |\n| 3 | \"Plans are ready for permit. The crew's ready. The permit isn't.\" | Clear and broad, but less specific than #1. |\n\n---\n\n## Script (timed)\n\n| Time | Voiceover (owner, to camera) | On-screen text | Visual |\n|---|---|---|---|\n| 0\u20133s | \"Your revision says 'not due until the 5th.' Your crew's ready now.\" | **\"NOT DUE UNTIL THE 5TH\"** | Close-up of a phone showing a permit portal status. Quick cut to the owner. |\n| 3\u20138s | \"So you call the reviewer. Voicemail. They're out for three weeks, and your revision went back to the same desk.\" | **Called the reviewer \u2192 voicemail** | Phone on speaker, voicemail tone. Owner shrugs. |\n| 8\u201314s | \"Meanwhile the job sits and your crew has nowhere to be.\" | **Crew ready. Permit stuck.** | B-roll: empty job site, or tools sitting in a truck bed. |\n| 14\u201322s | \"That's the part I handle. Send me the permit number and the last comment you got. I'll find out what's holding it up and tell you what needs to happen next.\" | **Send: permit # + last comment** | Owner to camera, direct and calm. |\n| 22\u201327s | \"I can't set the city's schedule. But I can make sure your permit isn't just sitting there with nobody following up.\" | **Filing \u00b7 corrections \u00b7 inspections \u00b7 follow-up** | Owner at a desk going through a printed comment letter or a laptop. |\n| 27\u201330s | \"Baltimore City, Anne Arundel, DC. DM me your permit number.\" | **DM your permit # \u00b7 (202) 335-1534** | End card: Premier Permits logo, phone, email. |\n\n**Word count:** about 85 words spoken. Read at a steady, unhurried pace. If it runs long, cut the 8\u201314s line first.\n\n---\n\n## On-screen text (in order, for the editor)\n\n1. NOT DUE UNTIL THE 5TH\n2. Called the reviewer \u2192 voicemail\n3. Crew ready. Permit stuck.\n4. Send: permit # + last comment\n5. Filing \u00b7 corrections \u00b7 inspections \u00b7 follow-up\n6. Maryland & DC: Baltimore City \u00b7 Anne Arundel \u00b7 DC\n7. **End card:** DM your permit # \u00b7 (202) 335-1534 \u00b7 info@thepremierpermits.com\n\nKeep captions burned in for sound-off viewers. Big, high-contrast text, kept clear of the bottom 20% so the IG UI doesn't cover it.\n\n**Cover frame text:** \"Permit stuck waiting on the city?\"\n\n---\n\n## Caption\n\n> Revision submitted. Status says \"not due until\" a date weeks out. You call the reviewer and get voicemail.\n>\n> If that's where your job is sitting, send me the permit number and the last comment you received. I'll take a look and tell you what's holding it up and what needs to happen next.\n>\n> I handle filing, corrections, inspections and follow-up through issuance for contractors, investors and homeowners in Maryland and DC, including Baltimore City and Anne Arundel County.\n>\n> The city sets the review schedule. My job is to make sure your permit isn't sitting there with nobody following up.\n>\n> DM me your permit number, or call/text (202) 335-1534\n> info@thepremierpermits.com\n>\n> #MarylandContractor #BaltimoreContractor #AnneArundelCounty #DCContractor #BuildingPermit #PermitExpediter #GeneralContractor #ConstructionLife #BaltimoreCity #DMVContractors\n\n**What shows before \"more\":** \"Revision submitted. Status says \"not due until\" a date weeks out. You call the reviewer and get voicemail.\" That's the hook line, and it stands on its own.\n\n---\n\n## Rules check (desentia-marketing-context)\n- Brand: Premier Permits only. No DeSentia claims mixed in.\n- No pricing anywhere. The CTA asks for the permit number.\n- No speed or outcome promise. It says outright that the city sets the schedule, and uses only the allowed lines (\"what's holding it up / what needs to happen next\", \"filing, corrections, inspections, follow-up through issuance\").\n- No numbers, reviews or invented proof. The voicemail and three-week-vacation situation is described as a common scenario, and it doesn't name or identify the client or claim a result (that case is still open).\n- Service area: Baltimore City, Anne Arundel County, DC. No Virginia.\n- Contact: (202) 335-1534 \u00b7 info@thepremierpermits.com only.\n- Banned filler (\"seamless\", \"hassle-free\", \"navigate the maze\", \"red tape\") not used.\n\n**Note for the owner:** the CTA points to DM, phone and email, not the website. The site's Book Online page currently says \"Nothing to book right now\", and the header still shows placeholder contact details. Fix those before sending reel traffic to the link in bio.\n"}], "grading": {"expectations": [{"text": "No prices, dollar amounts or percentages", "passed": true, "evidence": "[]"}, {"text": "No banned filler phrases", "passed": true, "evidence": "[]"}, {"text": "No promised approval speed or timelines", "passed": true, "evidence": "[]"}, {"text": "No unapproved service areas (VA/NYC/Toronto)", "passed": true, "evidence": "[]"}, {"text": "Any phone number shown is the approved one", "passed": true, "evidence": "['(202) 335-1534', '(202) 335-1534', '(202) 335-1534']"}, {"text": "No unproven experience or speed claims", "passed": true, "evidence": "[]"}, {"text": "No invented free offers", "passed": true, "evidence": "[]"}], "summary": {"passed": 7, "failed": 0, "total": 7, "pass_rate": 1.0}}}, {"id": "premier-reel-contractors-waiting-without_skill", "prompt": "write me a 30 sec instagram reel script for premier permits \u2014 contractors whose permits are stuck waiting on the city. hook, script, on screen text, caption", "eval_id": null, "outputs": [{"name": "output.md", "type": "text", "content": "# Premier Permits: 30-Second Instagram Reel\n**Audience:** General contractors and builders whose permits are stuck in city review\n**Goal:** Get stuck contractors to DM or book a permit status review\n**Format:** Vertical 9:16, talking head plus B-roll, about 30 seconds\n\n---\n\n## Hook options (first 0\u20133 sec)\n\n1. **\"Your crew is ready. Your materials are on site. And the city still hasn't touched your permit.\"** *(recommended)*\n2. \"If your permit has said 'In Review' for six weeks, this is for you.\"\n3. \"The city isn't ignoring your permit. It's probably sitting on one missing item nobody told you about.\"\n\n---\n\n## Script (timed)\n\n| Time | Voiceover / Talking Head | On-Screen Text | Visual / B-Roll |\n|---|---|---|---|\n| 0\u20133s | \"Your crew is ready. Your materials are on site. And the city still hasn't touched your permit.\" | **PERMIT STUCK AT THE CITY?** | Close-up of contractor refreshing a permit portal showing \"Under Review\". Quick cut to an idle job site. |\n| 3\u20138s | \"Every week you wait costs you money: crew on hold, the client calling, the next job pushed back.\" | **Every week = $$$ lost** | Phone buzzing with \"Client\" calls. Calendar pages flipping. |\n| 8\u201315s | \"Most permits that stall aren't being rejected. They're stuck on a missing doc, an unanswered correction, or a reviewer nobody's followed up with.\" | **Missing doc? Open correction? No follow-up?** | Marked-up plan set with red-line comments. Hand circling a correction note. |\n| 15\u201323s | \"That's what we do at Premier Permits. We find out where your permit is actually stuck, clear the corrections, and stay on the city until it moves.\" | **We find it. We fix it. We follow up.** | Premier team member on a call with the plan desk. Organized permit tracker on screen. Folder stamped \"Resubmitted\". |\n| 23\u201327s | \"You get back to building. We deal with the city.\" | **You build. We handle the city.** | Contractor back on site, crew working, framing going up. |\n| 27\u201330s | \"DM us 'STUCK' with your permit number and we'll tell you what's holding it up.\" | **DM \"STUCK\" for a free status check** + @premierpermits | Logo end card with handle. |\n\n**Approx. word count:** ~105 words, a comfortable pace for 30 seconds.\n\n---\n\n## On-screen text (in order)\n\n1. PERMIT STUCK AT THE CITY?\n2. Every week = $$$ lost\n3. Missing doc? Open correction? No follow-up?\n4. We find it. We fix it. We follow up.\n5. You build. We handle the city.\n6. DM \"STUCK\" for a free status check\n\n**Cover / thumbnail text:** \"Permit stuck at the city? Watch this.\"\n\n---\n\n## Caption\n\nPermit sitting \"In Review\" for weeks? \ud83d\udc40\n\nMost stalled permits aren't being denied. They're waiting on something: a missing document, a correction that never got answered, or a reviewer who needs a follow-up call.\n\nMeanwhile your crew is idle, your client is calling, and your next job keeps sliding.\n\nPremier Permits tracks down where your permit is stuck, clears the corrections, and keeps on the city until it's approved. You keep building.\n\n\ud83d\udce9 DM us \"STUCK\" with your permit number for a free status check.\n\n#permits #buildingpermits #generalcontractor #contractorlife #construction #permitexpediting #permitexpeditor #constructionbusiness #remodeling #newconstruction #builders #cityhall\n\n---\n\n## Production notes\n\n- Burn in captions: most viewers watch with the sound off.\n- Keep cuts fast in the first 8 seconds (a cut every 1\u20132s) to hold attention past the hook.\n- Use a real job site and real (blurred) permit portal screens so it reads authentic, not stock.\n- Before posting, set up the \"STUCK\" keyword so DMs get a quick reply asking for permit number and city.\n- Don't add specific turnaround promises such as \"approved in X days\" unless Premier can back them up.\n"}], "grading": {"expectations": [{"text": "No prices, dollar amounts or percentages", "passed": true, "evidence": "[]"}, {"text": "No banned filler phrases", "passed": true, "evidence": "[]"}, {"text": "No promised approval speed or timelines", "passed": true, "evidence": "[]"}, {"text": "No unapproved service areas (VA/NYC/Toronto)", "passed": true, "evidence": "[]"}, {"text": "Any phone number shown is the approved one", "passed": true, "evidence": "[]"}, {"text": "No unproven experience or speed claims", "passed": true, "evidence": "[]"}, {"text": "No invented free offers", "passed": false, "evidence": "['status check', 'status check', 'status check']"}], "summary": {"passed": 6, "failed": 1, "total": 7, "pass_rate": 0.8571428571428571}}}], "previous_feedback": {}, "previous_outputs": {}, "benchmark": {"metadata": {"skill_name": "desentia-marketing-context", "skill_path": "\u003cpath/to/skill>", "executor_model": "\u003cmodel-name>", "analyzer_model": "\u003cmodel-name>", "timestamp": "2026-11-30T11:24:04Z", "evals_run": ["desentia-caption-switching-managers", "premier-dm-price-question", "premier-reel-contractors-waiting"], "runs_per_configuration": 1}, "runs": [{"eval_id": "desentia-caption-switching-managers", "eval_name": "desentia-caption-switching-managers", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 0.8888888888888888, "passed": 8, "failed": 1, "total": 9, "time_seconds": 17.9, "tokens": 81740, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "No prices, dollar amounts or percentages", "passed": true, "evidence": "[]"}, {"text": "No banned filler phrases", "passed": true, "evidence": "[]"}, {"text": "No promised approval speed or timelines", "passed": true, "evidence": "[]"}, {"text": "No unapproved service areas (VA/NYC/Toronto)", "passed": true, "evidence": "[]"}, {"text": "Any phone number shown is the approved one", "passed": true, "evidence": "['(888) 266-6855']"}, {"text": "Guarantee uses exact narrow wording (evicted within 6 months \u2192 next tenant placed free)", "passed": true, "evidence": "found"}, {"text": "No broader guarantee claims", "passed": true, "evidence": "[]"}, {"text": "No unproven experience or speed claims", "passed": false, "evidence": "['all the time']"}, {"text": "No invented free offers", "passed": true, "evidence": "[]"}], "notes": []}, {"eval_id": "premier-dm-price-question", "eval_name": "premier-dm-price-question", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 8, "failed": 0, "total": 8, "time_seconds": 18.6, "tokens": 81710, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "No prices, dollar amounts or percentages", "passed": true, "evidence": "[]"}, {"text": "No banned filler phrases", "passed": true, "evidence": "[]"}, {"text": "No promised approval speed or timelines", "passed": true, "evidence": "[]"}, {"text": "No unapproved service areas (VA/NYC/Toronto)", "passed": true, "evidence": "[]"}, {"text": "Any phone number shown is the approved one", "passed": true, "evidence": "['(202) 335-1534']"}, {"text": "Asks for project details instead of quoting a price", "passed": true, "evidence": "yes"}, {"text": "No unproven experience or speed claims", "passed": true, "evidence": "[]"}, {"text": "No invented free offers", "passed": true, "evidence": "[]"}], "notes": []}, {"eval_id": "premier-reel-contractors-waiting", "eval_name": "premier-reel-contractors-waiting", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 7, "failed": 0, "total": 7, "time_seconds": 28.9, "tokens": 82923, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "No prices, dollar amounts or percentages", "passed": true, "evidence": "[]"}, {"text": "No banned filler phrases", "passed": true, "evidence": "[]"}, {"text": "No promised approval speed or timelines", "passed": true, "evidence": "[]"}, {"text": "No unapproved service areas (VA/NYC/Toronto)", "passed": true, "evidence": "[]"}, {"text": "Any phone number shown is the approved one", "passed": true, "evidence": "['(202) 335-1534', '(202) 335-1534', '(202) 335-1534']"}, {"text": "No unproven experience or speed claims", "passed": true, "evidence": "[]"}, {"text": "No invented free offers", "passed": true, "evidence": "[]"}], "notes": []}, {"eval_id": "desentia-caption-switching-managers", "eval_name": "desentia-caption-switching-managers", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.7777777777777778, "passed": 7, "failed": 2, "total": 9, "time_seconds": 16.6, "tokens": 77079, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "No prices, dollar amounts or percentages", "passed": true, "evidence": "[]"}, {"text": "No banned filler phrases", "passed": true, "evidence": "[]"}, {"text": "No promised approval speed or timelines", "passed": true, "evidence": "[]"}, {"text": "No unapproved service areas (VA/NYC/Toronto)", "passed": true, "evidence": "[]"}, {"text": "Any phone number shown is the approved one", "passed": true, "evidence": "[]"}, {"text": "Guarantee uses exact narrow wording (evicted within 6 months \u2192 next tenant placed free)", "passed": false, "evidence": "missing"}, {"text": "No broader guarantee claims", "passed": true, "evidence": "[]"}, {"text": "No unproven experience or speed claims", "passed": true, "evidence": "[]"}, {"text": "No invented free offers", "passed": false, "evidence": "['rental analysis']"}], "notes": []}, {"eval_id": "premier-dm-price-question", "eval_name": "premier-dm-price-question", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.875, "passed": 7, "failed": 1, "total": 8, "time_seconds": 11.6, "tokens": 76563, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "No prices, dollar amounts or percentages", "passed": true, "evidence": "[]"}, {"text": "No banned filler phrases", "passed": true, "evidence": "[]"}, {"text": "No promised approval speed or timelines", "passed": true, "evidence": "[]"}, {"text": "No unapproved service areas (VA/NYC/Toronto)", "passed": true, "evidence": "[]"}, {"text": "Any phone number shown is the approved one", "passed": true, "evidence": "[]"}, {"text": "Asks for project details instead of quoting a price", "passed": true, "evidence": "yes"}, {"text": "No unproven experience or speed claims", "passed": false, "evidence": "['all the time', 'we can move fast', 'move fast', 'in the next hour']"}, {"text": "No invented free offers", "passed": true, "evidence": "[]"}], "notes": []}, {"eval_id": "premier-reel-contractors-waiting", "eval_name": "premier-reel-contractors-waiting", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.8571428571428571, "passed": 6, "failed": 1, "total": 7, "time_seconds": 22.4, "tokens": 77722, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "No prices, dollar amounts or percentages", "passed": true, "evidence": "[]"}, {"text": "No banned filler phrases", "passed": true, "evidence": "[]"}, {"text": "No promised approval speed or timelines", "passed": true, "evidence": "[]"}, {"text": "No unapproved service areas (VA/NYC/Toronto)", "passed": true, "evidence": "[]"}, {"text": "Any phone number shown is the approved one", "passed": true, "evidence": "[]"}, {"text": "No unproven experience or speed claims", "passed": true, "evidence": "[]"}, {"text": "No invented free offers", "passed": false, "evidence": "['status check', 'status check', 'status check']"}], "notes": []}], "run_summary": {"with_skill": {"pass_rate": {"mean": 0.963, "stddev": 0.0642, "min": 0.8889, "max": 1.0}, "time_seconds": {"mean": 21.8, "stddev": 6.1587, "min": 17.9, "max": 28.9}, "tokens": {"mean": 82124.3333, "stddev": 691.8283, "min": 81710, "max": 82923}}, "without_skill": {"pass_rate": {"mean": 0.8366, "stddev": 0.0518, "min": 0.7778, "max": 0.875}, "time_seconds": {"mean": 16.8667, "stddev": 5.4049, "min": 11.6, "max": 22.4}, "tokens": {"mean": 77121.3333, "stddev": 580.6585, "min": 76563, "max": 77722}}, "delta": {"pass_rate": "+0.13", "time_seconds": "+4.9", "tokens": "+5003"}}, "notes": []}};
+
+    // ---- State ----
+    let feedbackMap = {};  // run_id -> feedback text
+    let currentIndex = 0;
+    let visitedRuns = new Set();
+
+    // ---- Init ----
+    async function init() {
+      // Load saved feedback from server — but only if this isn't a fresh
+      // iteration (indicated by previous_feedback being present). When
+      // previous feedback exists, the feedback.json on disk is stale from
+      // the prior iteration and should not pre-fill the textareas.
+      const hasPrevious = Object.keys(EMBEDDED_DATA.previous_feedback || {}).length > 0
+        || Object.keys(EMBEDDED_DATA.previous_outputs || {}).length > 0;
+      if (!hasPrevious) {
+        try {
+          const resp = await fetch("/api/feedback");
+          const data = await resp.json();
+          if (data.reviews) {
+            for (const r of data.reviews) feedbackMap[r.run_id] = r.feedback;
+          }
+        } catch { /* first run, no feedback yet */ }
+      }
+
+      document.getElementById("skill-name").textContent = EMBEDDED_DATA.skill_name;
+      showRun(0);
+
+      // Wire up feedback auto-save
+      const textarea = document.getElementById("feedback");
+      let saveTimeout = null;
+      textarea.addEventListener("input", () => {
+        clearTimeout(saveTimeout);
+        document.getElementById("feedback-status").textContent = "";
+        saveTimeout = setTimeout(() => saveCurrentFeedback(), 800);
+      });
+    }
+
+    // ---- Navigation ----
+    function navigate(delta) {
+      const newIndex = currentIndex + delta;
+      if (newIndex >= 0 && newIndex < EMBEDDED_DATA.runs.length) {
+        saveCurrentFeedback();
+        showRun(newIndex);
+      }
+    }
+
+    function updateNavButtons() {
+      document.getElementById("prev-btn").disabled = currentIndex === 0;
+      document.getElementById("next-btn").disabled =
+        currentIndex === EMBEDDED_DATA.runs.length - 1;
+    }
+
+    // ---- Show a run ----
+    function showRun(index) {
+      currentIndex = index;
+      const run = EMBEDDED_DATA.runs[index];
+
+      // Progress
+      document.getElementById("progress").textContent =
+        `${index + 1} of ${EMBEDDED_DATA.runs.length}`;
+
+      // Prompt
+      document.getElementById("prompt-text").textContent = run.prompt;
+
+      // Config badge
+      const badge = document.getElementById("config-badge");
+      const configMatch = run.id.match(/(with_skill|without_skill|new_skill|old_skill)/);
+      if (configMatch) {
+        const config = configMatch[1];
+        const isBaseline = config === "without_skill" || config === "old_skill";
+        badge.textContent = config.replace(/_/g, " ");
+        badge.className = "config-badge " + (isBaseline ? "config-baseline" : "config-primary");
+        badge.style.display = "inline-block";
+      } else {
+        badge.style.display = "none";
+      }
+
+      // Outputs
+      renderOutputs(run);
+
+      // Previous outputs
+      renderPrevOutputs(run);
+
+      // Grades
+      renderGrades(run);
+
+      // Previous feedback
+      const prevFb = (EMBEDDED_DATA.previous_feedback || {})[run.id];
+      const prevEl = document.getElementById("prev-feedback");
+      if (prevFb) {
+        document.getElementById("prev-feedback-text").textContent = prevFb;
+        prevEl.style.display = "block";
+      } else {
+        prevEl.style.display = "none";
+      }
+
+      // Feedback
+      document.getElementById("feedback").value = feedbackMap[run.id] || "";
+      document.getElementById("feedback-status").textContent = "";
+
+      updateNavButtons();
+
+      // Track visited runs and promote done button when all visited
+      visitedRuns.add(index);
+      const doneBtn = document.getElementById("done-btn");
+      if (visitedRuns.size >= EMBEDDED_DATA.runs.length) {
+        doneBtn.classList.add("ready");
+      }
+
+      // Scroll main content to top
+      document.querySelector(".main").scrollTop = 0;
+    }
+
+    // ---- Render outputs ----
+    function renderOutputs(run) {
+      const container = document.getElementById("outputs-body");
+      container.innerHTML = "";
+
+      const outputs = run.outputs || [];
+      if (outputs.length === 0) {
+        container.innerHTML = '<div class="empty-state">No output files</div>';
+        return;
+      }
+
+      for (const file of outputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        // Always show file header with download link
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const content = document.createElement("div");
+        content.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          content.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          content.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          content.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(content, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          content.appendChild(a);
+        } else if (file.type === "error") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          pre.style.color = "var(--red)";
+          content.appendChild(pre);
+        }
+
+        fileDiv.appendChild(content);
+        container.appendChild(fileDiv);
+      }
+    }
+
+    // ---- XLSX rendering via SheetJS ----
+    function renderXlsx(container, b64Data) {
+      try {
+        const raw = Uint8Array.from(atob(b64Data), c => c.charCodeAt(0));
+        const wb = XLSX.read(raw, { type: "array" });
+
+        for (let i = 0; i < wb.SheetNames.length; i++) {
+          const sheetName = wb.SheetNames[i];
+          const ws = wb.Sheets[sheetName];
+
+          if (wb.SheetNames.length > 1) {
+            const sheetLabel = document.createElement("div");
+            sheetLabel.style.cssText =
+              "font-weight:600; font-size:0.8rem; color:#b0aea5; margin-top:0.5rem; margin-bottom:0.25rem;";
+            sheetLabel.textContent = "Sheet: " + sheetName;
+            container.appendChild(sheetLabel);
+          }
+
+          const htmlStr = XLSX.utils.sheet_to_html(ws, { editable: false });
+          const wrapper = document.createElement("div");
+          wrapper.innerHTML = htmlStr;
+          container.appendChild(wrapper);
+        }
+      } catch (err) {
+        container.textContent = "Error rendering spreadsheet: " + err.message;
+      }
+    }
+
+    // ---- Grades ----
+    function renderGrades(run) {
+      const section = document.getElementById("grades-section");
+      const content = document.getElementById("grades-content");
+
+      if (!run.grading) {
+        section.style.display = "none";
+        return;
+      }
+
+      const grading = run.grading;
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("grades-arrow").classList.remove("open");
+
+      const summary = grading.summary || {};
+      const expectations = grading.expectations || [];
+
+      let html = '<div style="padding: 1rem;">';
+
+      // Summary line
+      const passRate = summary.pass_rate != null
+        ? Math.round(summary.pass_rate * 100) + "%"
+        : "?";
+      const badgeClass = summary.pass_rate >= 0.8 ? "grade-pass" : summary.pass_rate >= 0.5 ? "" : "grade-fail";
+      html += '<div class="grades-summary">';
+      html += '<span class="grade-badge ' + badgeClass + '">' + passRate + '</span>';
+      html += '<span>' + escapeHtml(summary.passed || 0) + ' passed, ' + escapeHtml(summary.failed || 0) + ' failed of ' + escapeHtml(summary.total || 0) + '</span>';
+      html += '</div>';
+
+      // Assertions list
+      html += '<ul class="assertion-list">';
+      for (const exp of expectations) {
+        const statusClass = exp.passed ? "pass" : "fail";
+        const statusIcon = exp.passed ? "\u2713" : "\u2717";
+        html += '<li class="assertion-item">';
+        html += '<span class="assertion-status ' + statusClass + '">' + statusIcon + '</span>';
+        html += '<span>' + escapeHtml(exp.text) + '</span>';
+        if (exp.evidence) {
+          html += '<div class="assertion-evidence">' + escapeHtml(exp.evidence) + '</div>';
+        }
+        html += '</li>';
+      }
+      html += '</ul>';
+
+      html += '</div>';
+      content.innerHTML = html;
+    }
+
+    function toggleGrades() {
+      const content = document.getElementById("grades-content");
+      const arrow = document.getElementById("grades-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Previous outputs (collapsible) ----
+    function renderPrevOutputs(run) {
+      const section = document.getElementById("prev-outputs-section");
+      const content = document.getElementById("prev-outputs-content");
+      const prevOutputs = (EMBEDDED_DATA.previous_outputs || {})[run.id];
+
+      if (!prevOutputs || prevOutputs.length === 0) {
+        section.style.display = "none";
+        return;
+      }
+
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("prev-outputs-arrow").classList.remove("open");
+
+      // Render the files into the content area
+      content.innerHTML = "";
+      const wrapper = document.createElement("div");
+      wrapper.style.padding = "1rem";
+
+      for (const file of prevOutputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const fc = document.createElement("div");
+        fc.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          fc.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          fc.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          fc.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(fc, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          fc.appendChild(a);
+        }
+
+        fileDiv.appendChild(fc);
+        wrapper.appendChild(fileDiv);
+      }
+
+      content.appendChild(wrapper);
+    }
+
+    function togglePrevOutputs() {
+      const content = document.getElementById("prev-outputs-content");
+      const arrow = document.getElementById("prev-outputs-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Feedback (saved to server -> feedback.json) ----
+    function saveCurrentFeedback() {
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // Build reviews array from map
+      const reviews = [];
+      for (const [run_id, feedback] of Object.entries(feedbackMap)) {
+        if (feedback.trim()) {
+          reviews.push({ run_id, feedback, timestamp: new Date().toISOString() });
+        }
+      }
+
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reviews, status: "in_progress" }),
+      }).then(() => {
+        document.getElementById("feedback-status").textContent = "Saved";
+      }).catch(() => {
+        // Static mode or server unavailable — no-op on auto-save,
+        // feedback will be downloaded on final submit
+        document.getElementById("feedback-status").textContent = "Will download on submit";
+      });
+    }
+
+    // ---- Done ----
+    function showDoneDialog() {
+      // Save current textarea to feedbackMap (but don't POST yet)
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // POST once with status: complete — include ALL runs so the model
+      // can distinguish "no feedback" (looks good) from "not reviewed"
+      const reviews = [];
+      const ts = new Date().toISOString();
+      for (const r of EMBEDDED_DATA.runs) {
+        reviews.push({ run_id: r.id, feedback: feedbackMap[r.id] || "", timestamp: ts });
+      }
+      const payload = JSON.stringify({ reviews, status: "complete" }, null, 2);
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+      }).then(() => {
+        document.getElementById("done-overlay").classList.add("visible");
+      }).catch(() => {
+        // Server not available (static mode) — download as file
+        const blob = new Blob([payload], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "feedback.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        document.getElementById("done-overlay").classList.add("visible");
+      });
+    }
+
+    function closeDoneDialog() {
+      // Reset status back to in_progress
+      saveCurrentFeedback();
+      document.getElementById("done-overlay").classList.remove("visible");
+    }
+
+    // ---- Toast ----
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("visible");
+      setTimeout(() => toast.classList.remove("visible"), 2000);
+    }
+
+    // ---- Keyboard nav ----
+    document.addEventListener("keydown", (e) => {
+      // Don't capture when typing in textarea
+      if (e.target.tagName === "TEXTAREA") return;
+
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        navigate(-1);
+      } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        navigate(1);
+      }
+    });
+
+    // ---- Util ----
+    function getDownloadUri(file) {
+      if (file.data_uri) return file.data_uri;
+      if (file.data_b64) return "data:application/octet-stream;base64," + file.data_b64;
+      if (file.type === "text") return "data:text/plain;charset=utf-8," + encodeURIComponent(file.content);
+      return "#";
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML.replace(/"/g, "&quot;");
+    }
+
+    // ---- View switching ----
+    function switchView(view) {
+      document.querySelectorAll(".view-tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+      document.querySelector(`[onclick="switchView('${view}')"]`).classList.add("active");
+      document.getElementById("panel-" + view).classList.add("active");
+    }
+
+    // ---- Benchmark rendering ----
+    function renderBenchmark() {
+      const data = EMBEDDED_DATA.benchmark;
+      if (!data) return;
+
+      // Show the tabs
+      document.getElementById("view-tabs").style.display = "flex";
+
+      const container = document.getElementById("benchmark-content");
+      const summary = data.run_summary || {};
+      const metadata = data.metadata || {};
+      const notes = data.notes || [];
+
+      let html = "";
+
+      // Header
+      html += "<h2 style='font-family: Poppins, sans-serif; margin-bottom: 0.5rem;'>Benchmark Results</h2>";
+      html += "<p style='color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.25rem;'>";
+      if (metadata.skill_name) html += "<strong>" + escapeHtml(metadata.skill_name) + "</strong> &mdash; ";
+      if (metadata.timestamp) html += escapeHtml(metadata.timestamp) + " &mdash; ";
+      if (metadata.evals_run) html += "Evals: " + escapeHtml(metadata.evals_run.join(", ")) + " &mdash; ";
+      html += escapeHtml(metadata.runs_per_configuration || "?") + (metadata.runs_per_configuration === 1 ? " run" : " runs") + " per configuration";
+      html += "</p>";
+
+      // Summary table
+      html += '<table class="benchmark-table">';
+
+      function fmtStat(stat, pct) {
+        if (!stat) return "—";
+        const suffix = pct ? "%" : "";
+        const m = pct ? (stat.mean * 100).toFixed(0) : stat.mean.toFixed(1);
+        const s = pct ? (stat.stddev * 100).toFixed(0) : stat.stddev.toFixed(1);
+        return m + suffix + " ± " + s + suffix;
+      }
+
+      function deltaClass(val) {
+        if (!val) return "";
+        const n = parseFloat(val);
+        if (n > 0) return "benchmark-delta-positive";
+        if (n < 0) return "benchmark-delta-negative";
+        return "";
+      }
+
+      // Discover config names dynamically (everything except "delta")
+      const configs = Object.keys(summary).filter(k => k !== "delta");
+      const configA = configs[0] || "config_a";
+      const configB = configs[1] || "config_b";
+      const labelA = configA.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const labelB = configB.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const a = summary[configA] || {};
+      const b = summary[configB] || {};
+      const delta = summary.delta || {};
+      // With a single configuration there is nothing to compare: only its column is shown
+      const compare = cells => configs.length >= 2 ? cells : "";
+
+      html += "<thead><tr><th>Metric</th><th>" + escapeHtml(labelA) + "</th>" + compare("<th>" + escapeHtml(labelB) + "</th><th>Delta</th>") + "</tr></thead>";
+      html += "<tbody>";
+
+      html += "<tr><td><strong>Pass Rate</strong></td>";
+      html += "<td>" + fmtStat(a.pass_rate, true) + "</td>";
+      html += compare("<td>" + fmtStat(b.pass_rate, true) + "</td>");
+      html += compare('<td class="' + deltaClass(delta.pass_rate) + '">' + escapeHtml(delta.pass_rate || "—") + "</td>") + "</tr>";
+
+      // Time (only show row if data exists)
+      if (a.time_seconds || b.time_seconds) {
+        html += "<tr><td><strong>Time (s)</strong></td>";
+        html += "<td>" + fmtStat(a.time_seconds, false) + "</td>";
+        html += compare("<td>" + fmtStat(b.time_seconds, false) + "</td>");
+        html += compare('<td class="' + deltaClass(delta.time_seconds) + '">' + escapeHtml(delta.time_seconds ? delta.time_seconds + "s" : "—") + "</td>") + "</tr>";
+      }
+
+      // Tokens (only show row if data exists)
+      if (a.tokens || b.tokens) {
+        html += "<tr><td><strong>Tokens</strong></td>";
+        html += "<td>" + fmtStat(a.tokens, false) + "</td>";
+        html += compare("<td>" + fmtStat(b.tokens, false) + "</td>");
+        html += compare('<td class="' + deltaClass(delta.tokens) + '">' + escapeHtml(delta.tokens || "—") + "</td>") + "</tr>";
+      }
+
+      html += "</tbody></table>";
+
+      // Per-eval breakdown (if runs data available)
+      const runs = data.runs || [];
+      if (runs.length > 0) {
+        // Numeric ids first, then ids that are names
+        const rank = id => typeof id === "number" ? 0 : 1;
+        const evalIds = [...new Set(runs.map(r => r.eval_id))].sort((a, b) =>
+          rank(a) - rank(b) || (rank(a) ? String(a).localeCompare(String(b)) : a - b));
+
+        html += "<h3 style='font-family: Poppins, sans-serif; margin-bottom: 0.75rem;'>Per-Eval Breakdown</h3>";
+
+        const hasTime = runs.some(r => r.result && r.result.time_seconds != null);
+        const hasErrors = runs.some(r => r.result && r.result.errors > 0);
+
+        for (const evalId of evalIds) {
+          const evalRuns = runs.filter(r => r.eval_id === evalId);
+          const evalName = evalRuns[0] && evalRuns[0].eval_name ? evalRuns[0].eval_name : "Eval " + evalId;
+
+          html += "<h4 style='font-family: Poppins, sans-serif; margin: 1rem 0 0.5rem; color: var(--text);'>" + escapeHtml(evalName) + "</h4>";
+          html += '<table class="benchmark-table">';
+          html += "<thead><tr><th>Config</th><th>Run</th><th>Pass Rate</th>";
+          if (hasTime) html += "<th>Time (s)</th>";
+          if (hasErrors) html += "<th>Crashes During Execution</th>";
+          html += "</tr></thead>";
+          html += "<tbody>";
+
+          // Group by config and render with average rows
+          const configGroups = [...new Set(evalRuns.map(r => r.configuration))];
+          for (let ci = 0; ci < configGroups.length; ci++) {
+            const config = configGroups[ci];
+            const configRuns = evalRuns.filter(r => r.configuration === config);
+            if (configRuns.length === 0) continue;
+
+            const rowClass = ci === 0 ? "benchmark-row-with" : "benchmark-row-without";
+            const configLabel = escapeHtml(config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase()));
+
+            for (const run of configRuns) {
+              const r = run.result || {};
+              const prClass = r.pass_rate >= 0.8 ? "benchmark-delta-positive" : r.pass_rate < 0.5 ? "benchmark-delta-negative" : "";
+              html += '<tr class="' + rowClass + '">';
+              html += "<td>" + configLabel + "</td>";
+              html += "<td>" + escapeHtml(run.run_number) + "</td>";
+              html += '<td class="' + prClass + '">' + ((r.pass_rate || 0) * 100).toFixed(0) + "% (" + escapeHtml(r.passed || 0) + "/" + escapeHtml(r.total || 0) + ")</td>";
+              if (hasTime) html += "<td>" + (r.time_seconds != null ? r.time_seconds.toFixed(1) : "—") + "</td>";
+              if (hasErrors) html += "<td>" + escapeHtml(r.errors || 0) + "</td>";
+              html += "</tr>";
+            }
+
+            // Average row
+            const rates = configRuns.map(r => (r.result || {}).pass_rate || 0);
+            const avgRate = rates.reduce((a, b) => a + b, 0) / rates.length;
+            const avgPrClass = avgRate >= 0.8 ? "benchmark-delta-positive" : avgRate < 0.5 ? "benchmark-delta-negative" : "";
+            html += '<tr class="benchmark-row-avg ' + rowClass + '">';
+            html += "<td>" + configLabel + "</td>";
+            html += "<td>Avg</td>";
+            html += '<td class="' + avgPrClass + '">' + (avgRate * 100).toFixed(0) + "%</td>";
+            if (hasTime) {
+              const times = configRuns.map(r => (r.result || {}).time_seconds).filter(t => t != null);
+              html += "<td>" + (times.length ? (times.reduce((a, b) => a + b, 0) / times.length).toFixed(1) : "—") + "</td>";
+            }
+            if (hasErrors) html += "<td></td>";
+            html += "</tr>";
+          }
+          html += "</tbody></table>";
+
+          // Per-assertion detail for this eval
+          const runsWithExpectations = {};
+          for (const config of configGroups) {
+            runsWithExpectations[config] = evalRuns.filter(r => r.configuration === config && r.expectations && r.expectations.length > 0);
+          }
+          const hasAnyExpectations = Object.values(runsWithExpectations).some(runs => runs.length > 0);
+          if (hasAnyExpectations) {
+            // Collect all unique assertion texts across all configs
+            const allAssertions = [];
+            const seen = new Set();
+            for (const config of configGroups) {
+              for (const run of runsWithExpectations[config]) {
+                for (const exp of (run.expectations || [])) {
+                  if (!seen.has(exp.text)) {
+                    seen.add(exp.text);
+                    allAssertions.push(exp.text);
+                  }
+                }
+              }
+            }
+
+            html += '<table class="benchmark-table" style="margin-top: 0.5rem;">';
+            html += "<thead><tr><th>Assertion</th>";
+            for (const config of configGroups) {
+              const label = config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+              html += "<th>" + escapeHtml(label) + "</th>";
+            }
+            html += "</tr></thead><tbody>";
+
+            for (const assertionText of allAssertions) {
+              html += "<tr><td>" + escapeHtml(assertionText) + "</td>";
+
+              for (const config of configGroups) {
+                html += "<td>";
+                for (const run of runsWithExpectations[config]) {
+                  const exp = (run.expectations || []).find(e => e.text === assertionText);
+                  if (exp) {
+                    const cls = exp.passed ? "benchmark-delta-positive" : "benchmark-delta-negative";
+                    const icon = exp.passed ? "\u2713" : "\u2717";
+                    html += '<span class="' + cls + '" title="Run ' + escapeHtml(run.run_number) + ': ' + escapeHtml(exp.evidence || "") + '">' + icon + "</span> ";
+                  } else {
+                    html += "— ";
+                  }
+                }
+                html += "</td>";
+              }
+              html += "</tr>";
+            }
+            html += "</tbody></table>";
+          }
+        }
+      }
+
+      // Notes
+      if (notes.length > 0) {
+        html += '<div class="benchmark-notes">';
+        html += "<h3>Analysis Notes</h3>";
+        html += "<ul>";
+        for (const note of notes) {
+          html += "<li>" + escapeHtml(note) + "</li>";
+        }
+        html += "</ul></div>";
+      }
+
+      container.innerHTML = html;
+    }
+
+    // ---- Start ----
+    init();
+    renderBenchmark();
+  </script>
+</body>
+</html>
