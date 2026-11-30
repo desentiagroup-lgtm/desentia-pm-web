@@ -82,6 +82,9 @@ What they tell us:
 - Repeat GC = the high-value buyer (two jobs in two days).
 - Service area already goes beyond Baltimore City: **Anne Arundel County**.
 
+**Case study in progress (do NOT claim an outcome yet):** On Oct 23 the GC's revision showed "not due until" Nov 5. He had called the reviewer and got a voicemail: the reviewer was on a **three-week vacation**, and the revision was **assigned back to the same reviewer**. Our reply: "I can see what's going on." He sent permit and revision numbers. Status as of Nov 30: still working on it. When it resolves, record the reviewed date against Nov 5 and how we moved it.
+- Honest claim allowed today: *we find where your permit is stuck and who to push.* Not allowed: "we get approvals faster" (unproven).
+
 DeSentia verbatim phrases: [MISSING]
 
 ---
