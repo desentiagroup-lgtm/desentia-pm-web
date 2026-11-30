@@ -16,7 +16,8 @@ Brand look: **Premier**: near-black with a safety-amber accent, in Inter. **DeSe
 
 **DM keywords** (set up an auto-reply in Instagram so people get an instant answer):
 - Premier **PERMIT** → "Send me the permit number and the last comment you received. I'll take a look and tell you what needs to happen next. Or call/text (202) 335-1534."
-- DeSentia **SWITCH** → "Send us what your current manager gave you (lease, rental license, lead certificate). We'll tell you what's missing for a proper turnover. Or call 1 (888) 266-6855."
+- DeSentia **START** (from the bio) → "Thanks for reaching out! Is this a **new rental** or are you **switching from another manager**? Send the property address and we'll tell you what needs to be completed next. Or call 1 (888) 266-6855."
+- DeSentia **SWITCH** (from the switching posts) → "Send us what your current manager gave you (lease, rental license, lead certificate). We'll tell you what's missing for a proper turnover. Or call 1 (888) 266-6855."
 
 ---
 

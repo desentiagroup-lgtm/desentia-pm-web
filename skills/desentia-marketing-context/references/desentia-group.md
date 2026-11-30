@@ -24,8 +24,9 @@ Property management for rental owners, with the court and compliance work done i
 
 ## 2. Who buys
 1. **Owners switching from a manager who dropped the ball.** Confirmed buyer: a single-condo owner in Prince George's County who left over court and compliance failures.
-2. **Small owners: 1–4 doors, including a single condo.** Don't write only for portfolio investors.
-3. Larger portfolio investors (5+ doors), fix-and-flip / renovation investors [secondary, not yet proven in interview].
+2. **New owners and first-time landlords** (owner-confirmed 2026-11-30): just bought or are about to rent a property for the first time. They need the rental license, lead registration, lease and tenant placement set up right from day one. Pitch: *"Getting it right from the first lease."* Bio CTA covers both segments: DM "START".
+3. **Small owners: 1–4 doors, including a single condo.** Don't write only for portfolio investors.
+4. Larger portfolio investors (5+ doors), fix-and-flip / renovation investors [secondary, not yet proven in interview].
 
 **Geography (owner-confirmed 2026-11-30):** within about 1h15 of Baltimore City, plus DC and Charles County: **Baltimore City, Baltimore County, Anne Arundel, Howard, Harford, Carroll, Prince George's, Montgomery, Charles, Frederick, Cecil, Queen Anne's, and Washington, DC**. Proven client in Prince George's County. DC rentals run under DC law (Basic Business License, DHCD registration, DC lead law, DC Superior Court Landlord & Tenant Branch). Don't feature NYC or Toronto until confirmed active. **Virginia: licensed, and the owner wants VA business (2026-11-30).** VA can appear in bios and service lists ("DC | MD | VA"). No VA client history is on record, so make no VA track-record claims and write no VA county pages until there's real VA work.
 

@@ -81,12 +81,11 @@ Link to **one page with one job**: a form titled *"Send me your permit number"* 
 | DeSentia \| MD & DC Rentals | 26 |
 
 ### Bio: 3 versions
-**A. Recommended (updated after the profile audit): the call to action shows before the "…more" cutoff**
+**A. Recommended (148 chars).** Covers new owners and switchers with one keyword, "START". The call to action shows before the "…more" cutoff.
 ```
-Rental property management
+Licensed rental management · MD DC VA
 Leasing • Rent • Compliance • Court
-Licensed MD | DC | VA
-👇 Switching managers? DM "SWITCH"
+👇 New owner or switching managers? DM "START"
 Permits → @thepremierpermits
 ```
 
