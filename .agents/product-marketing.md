@@ -71,7 +71,18 @@
 - Delays, corrections and comments from the city, unclear next steps on violations.
 - Unpermitted work "can lead to complications when selling or refinancing."
 
-**Verbatim customer phrases: [MISSING]. This is the highest-priority gap.**
+**Premier: verbatim customer phrases [INTERVIEW]**
+1. GC, email, Oct 22: "I have a set of plans ready for permit in Anne Arundel County. How soon could you submit?"
+2. Same GC, email, Oct 23: "I have another permit that ad a revision submitted earlier this week and shows it is not due until the 5th of November? Is there anything you can do to help with that?"
+3. Commercial inquiry (role unconfirmed), text, Jul 29: "Do you guys do occupancy permit for commercial"
+
+What they tell us:
+- The core pain is **time and the review queue** ("How soon could you submit?", "not due until the 5th"), not confusion. Lead with speed.
+- Customers say **"ready for permit"**, **"submit"**, **"revision"** and **"occupancy permit"**. They don't say "U&O" or "expediting process". Use their words.
+- Repeat GC = the high-value buyer (two jobs in two days).
+- Service area already goes beyond Baltimore City: **Anne Arundel County**.
+
+DeSentia verbatim phrases: [MISSING]
 
 ---
 
