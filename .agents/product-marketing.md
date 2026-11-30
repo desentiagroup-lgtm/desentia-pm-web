@@ -51,7 +51,7 @@
 ### Premier Permits [SITE + GUESS]
 - Stated: "homeowners, contractors, and investors" in Baltimore.
 - Likely the real money [GUESS]: GCs and trade contractors with repeat filings, and investors who need U&O to rent a unit or have to clear violations before closing or refinancing.
-- Jurisdictions beyond Baltimore City (Baltimore County, PG, Montgomery, DC; the 202 phone number hints at DC): [MISSING]
+- **Service area [INTERVIEW]: the DMV.** Maryland jurisdictions + Washington, DC. Jobs so far: Baltimore City, Anne Arundel County. Virginia is nominally covered, but there's no real business there, so **don't advertise Virginia**. Marketing should name Baltimore City, Anne Arundel, and DC, plus other MD counties as they get proven.
 
 ---
 
