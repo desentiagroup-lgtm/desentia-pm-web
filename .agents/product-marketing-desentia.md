@@ -2,7 +2,7 @@
 
 > v1.0 · 2026-11-30 · Sources: desentiagroup.com + owner interview.
 > Sister brand: Premier Permits (see `product-marketing-premier-permits.md`).
-> **Rules for every marketing skill:** no pricing, no 6-month guarantee, and no performance numbers in public copy (§6). Every piece explains what DeSentia handles and ends with **request a quote**.
+> **Rules for every marketing skill:** no pricing and no performance numbers in public copy. The 6-month placement guarantee is allowed, **only in the exact wording in §6**. Every piece explains what DeSentia handles and ends with **request a quote**.
 
 ---
 
@@ -63,7 +63,8 @@ Fee frustration with the prior manager: told work would resume after a **$750 re
 | ✅ Allowed | ❌ Keep out of public copy (owner's decision) |
 |---|---|
 | What DeSentia handles (§1) | **Any pricing** (management %, leasing fee, court fees) |
-| The takeover-audit offer | **The 6-month placement guarantee** |
+| The takeover-audit offer | |
+| **Placement guarantee, exact wording only:** "If a tenant we place is evicted within 6 months, we'll place the next tenant free." | Any broader version: "6-month guarantee", "if things don't work out", or anything implying lost rent or early move-outs are covered |
 | "Request a quote" / "tell us about your property" | Performance numbers: doors, years, days-to-lease, case results, review counts |
 | Prince George's County / Maryland | NYC, Toronto (until confirmed active) |
 | | Naming or identifying any client |
@@ -92,7 +93,7 @@ Real invoice, PG County switcher: $672.75 ($150 onboarding + $500 court matter +
 Internal flags: keep quotes and invoices identical; the $50 flat deal sits below the $100 minimum.
 
 ## 9. Fix before sending traffic (website)
-- **The leasing page overpromises:** "We provide a 6 month guarantee, if things don't work out." Remove it (owner hasn't decided on publishing the guarantee). If it ever returns, use the narrow wording in §8.
+- **The leasing page overpromises:** "We provide a 6 month guarantee, if things don't work out." Replace it with: "If a tenant we place is evicted within 6 months, we'll place the next tenant free."
 - Every page shows **"Signed in as: filler@godaddy.com"**.
 - The Investors, News & Updates and "Our Rentals" pages are empty.
 - "Our Landscaping Department Powered By" has no partner named.

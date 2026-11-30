@@ -2,6 +2,7 @@
 
 > v1.0 · 2026-11-30 · Sources: thepremierpermits.com + owner interview.
 > Sister brand: DeSentia Group (see `product-marketing-desentia.md`). The DeSentia name appears as the byline on Premier's blog.
+> **Contact for all copy:** (202) 335-1534 · info@thepremierpermits.com
 > **Rule for every marketing skill:** use the customer words in §3 and the voice in §7. Don't make claims that §6 marks as unproven.
 
 ---
@@ -48,8 +49,9 @@ Permit filing and follow-up for jobs across Maryland and DC.
 - Sister company DeSentia Group manages rentals and renovations, so we understand what a landlord or investor needs after the permit.
 
 ## 6. Claims: allowed vs. not yet
-| ✅ Allowed | ❌ Not yet (unproven) |
+| ✅ Allowed | ❌ Not allowed |
 |---|---|
+| | Any pricing, including "from $X" (owner decision) |
 | "I'll tell you what's holding it up and what needs to happen next." | "We get approvals faster" / guaranteed timelines |
 | "We handle filing, corrections, inspections, and follow-up through issuance." | Approval rates, average days saved, number of permits pulled |
 | Naming Baltimore City, Anne Arundel County, DC | Virginia; any county we haven't filed in |
@@ -76,13 +78,13 @@ Prices are scoped to what's already been filed and what the client needs. These 
 | Standard commercial occupancy | Not set | |
 
 - Government fees are always billed on top.
-- **Public pricing:** not decided. Don't publish numbers unless the owner approves. Default CTA: *send me your permit number / project details for a quote.*
+- **Public pricing: NONE (owner decision, 2026-11-30).** No prices or "from $X" in any public copy. CTA: *send me your permit number / project details for a quote.*
 - Owner to consider: replace full fee waivers with a first-job discount; test $350–$500 for stuck-permit follow-up; a monthly retainer for repeat GCs.
 
 **Proof in progress:** the stuck GC revision ("not due until Nov 5", reviewer on vacation, assigned back to the same reviewer) is still being worked on. When it resolves, record the actual review date vs. Nov 5 and what we did. It becomes the lead case study.
 
 ## 9. Fix before sending traffic (website)
-- Header still shows Wix placeholders **info@mysite.com / 123-456-7890**. Replace with 202-909-0889 / info@thepremierpermits.com.
+- Header still shows Wix placeholders **info@mysite.com / 123-456-7890**. Replace with **(202) 335-1534 / info@thepremierpermits.com** (the footer's 202-909-0889 is out of date; replace it too).
 - Footer says **© 2035**.
 - Privacy, Terms, Refund and Accessibility pages are unedited templates.
 - **Book Online says "Nothing to book right now"** and the booking form is empty, so there's no working conversion path. Add a "send your permit number" form.
