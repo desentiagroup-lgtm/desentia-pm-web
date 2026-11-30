@@ -25,7 +25,7 @@ Property management for rental owners, with the court and compliance work done i
 2. **Small owners: 1–4 doors, including a single condo.** Don't write only for portfolio investors.
 3. Larger portfolio investors (5+ doors), fix-and-flip / renovation investors [secondary, not yet proven in interview].
 
-**Geography:** Maryland, proven in **Prince George's County**. The site also claims New York City and Toronto. Don't feature those in marketing until confirmed active.
+**Geography (owner-confirmed 2026-11-30):** within about 1h15 of Baltimore City, plus DC and Charles County: **Baltimore City, Baltimore County, Anne Arundel, Howard, Harford, Carroll, Prince George's, Montgomery, Charles, Frederick, Cecil, Queen Anne's, and Washington, DC**. Proven client in Prince George's County. DC rentals run under DC law (Basic Business License, DHCD registration, DC lead law, DC Superior Court Landlord & Tenant Branch). Don't feature NYC or Toronto until confirmed active.
 
 ## 3. Customer problems: their exact words
 *(Client anonymized. Never use his name or address.)*
@@ -66,7 +66,7 @@ Fee frustration with the prior manager: told work would resume after a **$750 re
 | The takeover-audit offer | |
 | **Placement guarantee, exact wording only:** "If a tenant we place is evicted within 6 months, we'll place the next tenant free." | Any broader version: "6-month guarantee", "if things don't work out", or anything implying lost rent or early move-outs are covered |
 | "Request a quote" / "tell us about your property" | Performance numbers: doors, years, days-to-lease, case results, review counts |
-| Prince George's County / Maryland | NYC, Toronto (until confirmed active) |
+| The 13 service-area jurisdictions in §2 | NYC, Toronto (until confirmed active); MD counties outside the service area |
 | | Naming or identifying any client |
 
 ## 7. Brand voice
