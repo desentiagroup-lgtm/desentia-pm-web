@@ -14,17 +14,17 @@ Character counts are checked: names are 30 characters max and bios 150 max, incl
 | Option | Chars |
 |---|---|
 | Premier Permits \| MD & DC | 25 |
-| **Permit Expediter \| MD & DC** ← use this (the handle already says Premier Permits) | 26 |
+| **Permit Expediter \| DC MD VA** ← use this (the handle already says Premier Permits) | 27 |
 
 The name field is searchable on Instagram. The handle **@thepremierpermits** already carries the brand name, so the second option ("Permit Expediter | MD & DC") is the stronger pick. It adds "permit expediter" as a searchable keyword without repeating the brand.
 
 ### Bio: 3 versions
-**A. The stuck permit (recommended)**: 128 chars
+**A. The stuck permit (recommended; updated after the profile audit)**
 ```
 Already filed and still waiting?
-I'll tell you what's holding it up.
 Building • trade • occupancy permits
-Every MD county + DC ↓
+Every MD county + DC | VA
+👇 DM "PERMIT" for a free review
 ```
 
 **B. Authority**: 130 chars
@@ -81,7 +81,16 @@ Link to **one page with one job**: a form titled *"Send me your permit number"* 
 | DeSentia \| MD & DC Rentals | 26 |
 
 ### Bio: 3 versions
-**A. The takeover question (recommended)**: 129 chars
+**A. Recommended (updated after the profile audit): the call to action shows before the "…more" cutoff**
+```
+Property management for owners
+Leasing • Rent • Compliance • Court
+Licensed MD | DC | VA
+👇 Switching managers? DM "SWITCH"
+Permits → @thepremierpermits
+```
+
+**A2. The takeover question**: 129 chars
 ```
 Can your manager hand you the lease, rental license & lead certificate today?
 Switching managers? We'll tell you what's missing ↓

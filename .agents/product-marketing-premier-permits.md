@@ -27,7 +27,7 @@ Permit filing and follow-up for jobs across Maryland and DC.
 2. **Real estate investors.** Need occupancy permits to rent or sell, or need violations cleared to close.
 3. **Homeowners.** Pulling their first permit for a renovation (e.g. porch-to-sunroom).
 
-**Service area:** the DMV, meaning Maryland jurisdictions and Washington, DC. **The owner has filed in every Maryland county and Baltimore City** (confirmed 2026-11-30), plus DC. Copy can say "any county in Maryland" or name a specific county (e.g. Baltimore County, Prince George's, Montgomery, Howard). Virginia isn't actively served, so don't advertise it.
+**Service area:** the DMV, meaning Maryland jurisdictions and Washington, DC. **The owner has filed in every Maryland county and Baltimore City** (confirmed 2026-11-30), plus DC. Copy can say "any county in Maryland" or name a specific county (e.g. Baltimore County, Prince George's, Montgomery, Howard). **Virginia: actively seeking business (owner decision 2026-11-30).** VA can appear in bios, ads and service lists ("DC | MD | VA"), but **no Virginia track record exists yet**. Don't claim "I've filed in Virginia", don't name VA jurisdictions as experience, and don't write VA county pages until there are real VA jobs.
 
 ## 3. Customer problems: their exact words
 - GC, Anne Arundel: **"I have a set of plans ready for permit in Anne Arundel County. How soon could you submit?"**
@@ -56,7 +56,8 @@ Permit filing and follow-up for jobs across Maryland and DC.
 | | Any pricing, including "from $X" (owner decision) |
 | "I'll tell you what's holding it up and what needs to happen next." | "We get approvals faster" / guaranteed timelines |
 | "We handle filing, corrections, inspections, and follow-up through issuance." | Approval rates, average days saved, number of permits pulled |
-| "Every county in Maryland", any named MD county, Baltimore City, DC | Virginia |
+| "Every county in Maryland", any named MD county, Baltimore City, DC; listing "VA" as a service area | Claiming past Virginia filings or VA expertise |
+| **"Free review"**: DM "PERMIT" / send the permit number and the last comment, and we tell you where it's stuck and what needs to happen next, at no charge | Stretching "free" to filing, follow-up work or anything beyond that first review |
 | | Speeding up city review (case in progress; see §8) |
 
 ## 7. Brand voice: the owner on the phone with a client
